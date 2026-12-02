@@ -664,32 +664,52 @@
         <span style="font-size: 0.7rem; background:#E4E4E7; padding:2px 7px; border-radius:999px;">🔄 12시간마다 갱신</span>
       </div>
       <div id="hot-routes-list" class="bubble-list">
-        <div class="chat-bubble coral" onclick="openCitySheet('qingdao', 0)">
-          <div class="bubble-top">
-            <div class="bubble-title">🥇 칭다오 시립병원 국제부</div>
-            <div class="bubble-badge">초보 1위</div>
+        <div class="clean-card" style="cursor:default; background:#FFF8E6; border:1.5px solid #FFE18C; margin-bottom:0;">
+          <div class="clean-card-title">
+            <span>⚠️ 12/3 오늘의 변동</span>
+            <span style="font-size:0.68rem; background:#FDE68A; padding:2px 7px; border-radius:999px;">3건</span>
           </div>
-          <div class="bubble-sub">한국어 가능 · 진찰료 100위안 · 왕복 4.5시간 컷</div>
+          <div class="clean-card-sub">
+            · <b>옌타이</b> — 후기가 몰린 호텔들이 의약품 택배 수령을 거절하기 시작 (12/1~2)<br>
+            · <b>칭다오</b> — 시립병원 국제부, 체중관리 목적은 1펜만 처방<br>
+            · <b>다롄</b> — 당일치기 상품·후기 급증, 12월 신규 급부상
+          </div>
         </div>
 
         <div class="chat-bubble yellow" onclick="openCitySheet('yantai', 0)">
           <div class="bubble-top">
-            <div class="bubble-title">🥈 옌타이 위황딩 병원</div>
-            <div class="bubble-badge">최단 비행</div>
+            <div class="bubble-title">🥇 옌타이 · 앱→호텔 택배</div>
+            <div class="bubble-badge">방문 1위</div>
           </div>
-          <div class="bubble-sub">항공권 최저 · 공항에서 35분 · 정문 앞 약국 연계</div>
+          <div class="bubble-sub">인천 직항 · 5성 호텔 8만원대 · 요즘은 병원보다 호텔 택배가 대세</div>
         </div>
 
-        <div class="chat-bubble orange" onclick="openCitySheet('shanghai', 0)">
+        <div class="chat-bubble coral" onclick="openCitySheet('qingdao', 0)">
           <div class="bubble-top">
-            <div class="bubble-title">🥉 상하이 자후이 국제병원</div>
-            <div class="bubble-badge">통역·편함</div>
+            <div class="bubble-title">🥈 칭다오 시립병원 국제부</div>
+            <div class="bubble-badge">병원 처방</div>
           </div>
-          <div class="bubble-sub">대기 짧음 · 해외환자부 통역 · 밤 비행기 복귀</div>
+          <div class="bubble-sub">진찰 100위안 · 한국어 간호사 · 체중관리는 1펜 제한 · 부산·인천 직항</div>
+        </div>
+
+        <div class="chat-bubble orange" onclick="openDalianSheet()">
+          <div class="bubble-top">
+            <div class="bubble-title">🥉 다롄 · 앱→호텔 택배</div>
+            <div class="bubble-badge">NEW 급부상</div>
+          </div>
+          <div class="bubble-sub">인천 1시간 10분 · 낮 10℃라 보관 유리 · 징동 재고·정품 QR 확인</div>
+        </div>
+
+        <div class="chat-bubble" style="background:#FFFFFF; border:1.5px solid #E4E4E7; color:var(--ink);" onclick="openCitySheet('shanghai', 0)">
+          <div class="bubble-top">
+            <div class="bubble-title">🏅 상하이 · 약국·택배</div>
+            <div class="bubble-badge" style="background:#E4E4E7;">편함</div>
+          </div>
+          <div class="bubble-sub">앱 주문 다음 날 도착 · 공립병원은 처방 1건당 1펜 · 자후이 진찰료 1,200위안</div>
         </div>
       </div>
       <div style="font-size:0.72rem; color:var(--ink-muted); text-align:right; margin-top:8px;" id="hot-updated-at">
-        마지막 반영: 2026-12-03 00:30 KST
+        마지막 반영: 2026-12-03 08:00 KST · 자로자로·뉴스핌·JTBC 확인
       </div>
 
       <!-- 광고 자리: 항공권·숙소 제휴 링크(트립닷컴, 쿠팡 파트너스)를 발급받으면 아래 주석을 풀고 href 를 채워 주세요.
@@ -791,7 +811,7 @@
       <div class="section-label" style="margin-top: 18px;"><span>🎒 출국 · 세관 체크리스트</span></div>
       <div class="clean-card" onclick="toggleChk(1)">
         <div class="clean-card-title"><span>여권 원본 & 유효기간 6개월</span><span id="chk-icon-1">⬜</span></div>
-        <div class="clean-card-sub">무비자 30일 입국 · 병원 진료카드 발급 필수</div>
+        <div class="clean-card-sub">무비자 30일 (2028년까지 연장) · 병원 진료카드 발급 필수</div>
       </div>
       <div class="clean-card" onclick="toggleChk(2)">
         <div class="clean-card-title"><span>소형 보냉백 & 젤 아이스팩</span><span id="chk-icon-2">⬜</span></div>
@@ -1027,6 +1047,37 @@
           <a class="btn-pill primary" href="${mapUrl}" target="_blank">🗺️ 가오덕 길찾기</a>
         </div>
       `;
+    }
+
+    function openDalianSheet() {
+      document.getElementById("sheet-content").innerHTML = `
+        <div class="sheet-head">
+          <div>
+            <div style="font-size:1.25rem; font-weight:900;">다롄 · 앱 → 호텔 택배</div>
+            <div style="font-size:0.8rem; color:var(--ink-muted); font-weight:600;">인천 1시간 10분 · 12월 급부상 루트</div>
+          </div>
+          <button class="sheet-close" onclick="closeSheet()">✕</button>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat"><strong>1시간 10분</strong><span>인천 출발</span></div>
+          <div class="mini-stat"><strong>936.7위안</strong><span>10mg 정가</span></div>
+          <div class="mini-stat"><strong>1,030위안~</strong><span>다롄 발송 후기</span></div>
+        </div>
+        <div class="pharm-card">
+          <strong>💊 받는 방법</strong><br>
+          징동·타오바오 앱에서 비대면 처방 → 호텔 프런트로 택배 (입국 3~4일 전 주문)
+        </div>
+        <div class="sheet-steps">
+          1. 예약한 호텔에 위챗으로 "의약품 택배 수령·냉장 보관 가능?" 먼저 확인<br>
+          2. 앱 문진·처방 후 받는 사람을 여권 영문 이름으로, 호텔 주소로 주문<br>
+          3. 받자마자 용량 표기(2.4ml:○○mg)·개수·정품 QR 확인 → 훼손 시 반품<br>
+          4. 보냉백에 넣어 기내 휴대 (한국은 택배 반입 불가)
+        </div>
+        <div class="sheet-steps" style="background:#FFF4F0;">
+          ⚠️ 다롄은 병원 대면 처방 후기가 아직 확인되지 않았어요. 징동에서 싼 약국은 '중산구 품절'로 뜨고, 다롄으로 보내는 약국은 1,030위안대였어요. 객실 냉장고 없는 호텔 주의.
+        </div>
+      `;
+      document.getElementById("sheet-overlay").classList.add("active");
     }
 
     function openGpsSheet() {
