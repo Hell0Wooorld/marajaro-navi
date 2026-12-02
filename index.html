@@ -530,30 +530,148 @@
       color: #fff;
     }
 
-    /* 추천 준비물 (제휴 링크) */
-    .aff-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+    /* 추천 준비물 (쿠팡 파트너스 링크) */
+    .prep-card {
+      padding: 6px 14px 14px;
     }
-    .aff-item {
-      display: block;
+    .prep-group {
+      padding: 14px 0 2px;
+      border-top: 1px solid #F1EFE8;
+    }
+    .prep-group:first-child { border-top: none; padding-top: 8px; }
+    .prep-group-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      padding: 0 2px;
+    }
+    .prep-group-title em {
+      font-style: normal;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .aff-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
       background: #FAF7F0;
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 11px 12px;
+      margin-top: 8px;
       text-decoration: none;
       color: var(--ink);
       transition: transform 0.12s;
     }
-    .aff-item:active { transform: scale(0.97); }
-    .aff-item strong { display: block; font-size: 0.86rem; font-weight: 900; letter-spacing: -0.01em; }
-    .aff-item span { display: block; font-size: 0.7rem; color: #52525B; font-weight: 600; margin-top: 3px; line-height: 1.35; }
-    .aff-item em { display: block; font-size: 0.68rem; font-weight: 800; color: var(--blue); font-style: normal; margin-top: 7px; }
-    .disclosure {
+    .aff-row:active { transform: scale(0.985); }
+    .aff-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .aff-body { flex: 1; min-width: 0; }
+    .aff-body strong {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-size: 0.87rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+    .aff-pick {
+      background: var(--yellow);
+      color: var(--ink);
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .aff-desc {
+      display: block;
+      font-size: 0.71rem;
+      color: #52525B;
+      font-weight: 600;
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+    .aff-go {
       font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--blue);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .disclosure {
+      font-size: 0.66rem;
       color: var(--ink-muted);
       line-height: 1.5;
-      padding: 2px 4px 0;
+      padding: 10px 2px 0;
+    }
+
+    /* 인기 탭 쿠팡 파트너스 배너 */
+    .partner-banner {
+      display: block;
+      margin-top: 14px;
+      padding: 14px 16px 13px;
+      border-radius: 18px;
+      background: #FFF8E6;
+      border: 1.5px solid #FFE18C;
+      text-decoration: none;
+      color: var(--ink);
+      transition: transform 0.12s;
+    }
+    .partner-banner:active { transform: scale(0.985); }
+    .partner-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .partner-badge {
+      background: var(--yellow);
+      color: var(--ink);
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .partner-banner-go {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #B45309;
+    }
+    .partner-banner-title {
+      font-size: 0.96rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .partner-banner-sub {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #52525B;
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+    .partner-disc {
+      font-size: 0.64rem;
+      color: #8A8578;
+      line-height: 1.45;
+      margin-top: 9px;
     }
 
     /* 하단 광고 배너 (카카오 애드핏 / 애드센스) */
@@ -721,9 +839,16 @@
         <span style="font-size:0.78rem; font-weight:800;">예약 ➔</span>
       </a>
       -->
-      <div class="ad-slot" style="margin-top: 14px; justify-content:center;">
-        <span style="font-size: 0.72rem; font-weight: 700; color: #A1A1AA;">광고 · 제휴 배너 자리</span>
-      </div>
+      <!-- 쿠팡 파트너스 다이나믹 배너: 아래 카드의 href·문구만 바꾸면 다른 상품 배너로 교체됩니다. -->
+      <a class="partner-banner" href="https://link.coupang.com/a/jap5WHuhlk" target="_blank" rel="noopener sponsored">
+        <div class="partner-banner-top">
+          <span class="partner-badge">쿠팡 파트너스</span>
+          <span class="partner-banner-go">보러가기 ↗</span>
+        </div>
+        <div class="partner-banner-title">🧊 Desko 온도표시 보냉 텀블러</div>
+        <div class="partner-banner-sub">약 받아 오는 날 필수템 · 뚜껑에 온도가 보여서 이동 중에도 안심</div>
+        <div class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+      </a>
     </div>
 
     <!-- TAB 3: TRANSLATE CARDS (번역) -->
@@ -824,34 +949,77 @@
 
       <div class="section-label" style="margin-top: 18px;">
         <span>🧊 추천 준비물</span>
-        <span style="font-size:0.7rem; background:#E4E4E7; padding:2px 7px; border-radius:999px;">쿠팡에서 찾기</span>
+        <span style="font-size:0.7rem; background:var(--yellow); padding:2px 7px; border-radius:999px;">쿠팡에서 구매</span>
       </div>
-      <div class="app-card" style="padding: 12px;">
-        <div class="aff-grid">
-          <!-- 제휴 링크 교체 지점: 각 a 태그의 href 만 쿠팡 파트너스 링크로 바꾸면 그대로 수익 링크가 됩니다. -->
-          <a class="aff-item" href="https://www.coupang.com/np/search?q=%EB%B3%B4%EB%83%89%EB%B0%B1%20%EC%86%8C%ED%98%95" target="_blank" rel="noopener sponsored">
-            <strong>🧊 기내용 보냉백</strong>
-            <span>펜 3개가 들어가는 소형 · 기내 반입용</span>
-            <em>쿠팡에서 찾기 ↗</em>
+      <div class="app-card prep-card">
+        <!-- 제휴 링크 교체 지점: 각 a 태그의 href 만 쿠팡 파트너스 링크로 바꾸면 그대로 수익 링크가 됩니다. -->
+
+        <div class="prep-group">
+          <div class="prep-group-title"><span>🧊 보냉팩</span><em>펜 보관은 이거 하나로</em></div>
+          <a class="aff-row" href="https://link.coupang.com/a/jap5WHuhlk" target="_blank" rel="noopener sponsored">
+            <div class="aff-ico">🧊</div>
+            <div class="aff-body">
+              <strong>Desko 온도표시 보냉 텀블러 <span class="aff-pick">추천</span></strong>
+              <span class="aff-desc">뚜껑에 온도가 표시되는 보냉 용기 · 이동 중 펜 보관</span>
+            </div>
+            <span class="aff-go">쿠팡 ↗</span>
           </a>
-          <a class="aff-item" href="https://www.coupang.com/np/search?q=%EC%95%84%EC%9D%B4%EC%8A%A4%ED%8C%A9%20%EC%A0%A4" target="_blank" rel="noopener sponsored">
-            <strong>❄️ 젤 아이스팩</strong>
-            <span>액체 검사 통과 · 오래 가는 것</span>
-            <em>쿠팡에서 찾기 ↗</em>
-          </a>
-          <a class="aff-item" href="https://www.coupang.com/np/search?q=%EC%A4%91%EA%B5%AD%20eSIM" target="_blank" rel="noopener sponsored">
-            <strong>📱 중국 eSIM</strong>
-            <span>한국 번호 그대로 · 개통 대기 없이</span>
-            <em>쿠팡에서 찾기 ↗</em>
-          </a>
-          <a class="aff-item" href="https://www.coupang.com/np/search?q=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC%20%EB%8C%80%EC%9A%A9%EB%9F%89" target="_blank" rel="noopener sponsored">
-            <strong>🔋 보조배터리</strong>
-            <span>하루 종일 지도·번역 켜두기</span>
-            <em>쿠팡에서 찾기 ↗</em>
+          <a class="aff-row" href="https://link.coupang.com/a/jap9NUI072" target="_blank" rel="noopener sponsored">
+            <div class="aff-ico">🛍️</div>
+            <div class="aff-body">
+              <strong>백인백 보냉 파우치</strong>
+              <span class="aff-desc">가성비 보냉백 · 텀블러와 같이 쓰면 더 오래 차갑게</span>
+            </div>
+            <span class="aff-go">쿠팡 ↗</span>
           </a>
         </div>
-        <div class="disclosure" style="margin-top: 10px;">
-          지금은 쿠팡 검색 결과로 연결돼요. 일부 링크는 제휴 링크이며, 그 링크로 구매하면 수수료를 받을 수 있습니다.
+
+        <div class="prep-group">
+          <div class="prep-group-title"><span>❄️ 젤 아이스팩</span><em>기내 액체 검사 OK</em></div>
+          <a class="aff-row" href="https://link.coupang.com/a/jaqb8SeKzc" target="_blank" rel="noopener sponsored">
+            <div class="aff-ico">❄️</div>
+            <div class="aff-body">
+              <strong>트렌드태그 100ml 미니 아이스팩</strong>
+              <span class="aff-desc">작고 가벼운 젤 타입 · 보냉백 사이사이에 넣기</span>
+            </div>
+            <span class="aff-go">쿠팡 ↗</span>
+          </a>
+        </div>
+
+        <div class="prep-group">
+          <div class="prep-group-title"><span>📱 중국 무제한 유심</span><em>VPN 없이 그대로</em></div>
+          <a class="aff-row" href="https://link.coupang.com/a/jaqejl16L6" target="_blank" rel="noopener sponsored">
+            <div class="aff-ico">📱</div>
+            <div class="aff-body">
+              <strong>스카이패스로밍 중국 유심 <span class="aff-pick">추천</span></strong>
+              <span class="aff-desc">무제한 데이터 · VPN 없이 구글·카톡 그대로</span>
+            </div>
+            <span class="aff-go">쿠팡 ↗</span>
+          </a>
+        </div>
+
+        <div class="prep-group">
+          <div class="prep-group-title"><span>🔋 기내반입 보조배터리</span><em>지도·번역 하루 종일</em></div>
+          <a class="aff-row" href="https://link.coupang.com/a/jaqh2ktb9U" target="_blank" rel="noopener sponsored">
+            <div class="aff-ico">🔋</div>
+            <div class="aff-body">
+              <strong>앤커 맥고 Qi2 보조배터리 <span class="aff-pick">추천</span></strong>
+              <span class="aff-desc">맥세이프 자석으로 붙여서 충전 · 기내 반입 가능</span>
+            </div>
+            <span class="aff-go">쿠팡 ↗</span>
+          </a>
+          <a class="aff-row" href="https://link.coupang.com/a/jaqgeU3VeK" target="_blank" rel="noopener sponsored">
+            <div class="aff-ico">⚡</div>
+            <div class="aff-body">
+              <strong>QCY 35W 보조배터리</strong>
+              <span class="aff-desc">가성비 35W 고속 충전 · 하나 더 챙길 때</span>
+            </div>
+            <span class="aff-go">쿠팡 ↗</span>
+          </a>
+        </div>
+
+        <div class="disclosure">
+          이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
         </div>
       </div>
     </div>
