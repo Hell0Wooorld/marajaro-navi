@@ -674,22 +674,37 @@
       margin-top: 9px;
     }
 
-    /* 하단 광고 배너 (카카오 애드핏 / 애드센스) */
+    /* 하단 광고 영역 (쿠팡 파트너스 다이나믹 배너 · 애드핏/애드센스) */
     #adfit-ad-slot {
       margin: 20px auto 0;
-      min-height: 64px;
-      border-radius: 16px;
-      background: #F4F4F5;
-      border: 1.5px dashed #E4E4E7;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+    .ad-banner-frame {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 11px 10px 10px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+    }
+    .ad-banner-head {
       display: flex;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 10px 14px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #A1A1AA;
-      overflow: hidden;
+      gap: 6px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: #71717A;
+      padding: 0 4px 8px;
+    }
+    /* 320px 고정 배너가 좌우로 넘칠 수 있으니 가로 스크롤로만 두고 레이아웃은 깨지지 않게 */
+    .ad-banner-stage {
+      display: block;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ad-banner-inner {
+      width: 320px;
+      margin: 0 auto;
     }
   </style>
 </head>
@@ -1025,8 +1040,9 @@
     </div>
   </div>
 
-  <!-- ===== 하단 광고 배너 (카카오 애드핏 / 애드센스) =====
-       발급받은 광고 단위 코드를 아래 #adfit-ad-slot 안에 그대로 붙여 넣으면 됩니다.
+  <!-- ===== 하단 광고 배너 =====
+       · 지금은 쿠팡 파트너스 다이나믹 배너(캐러셀)가 달려 있습니다. id=ad-banner-inner 안의 스크립트가 그 배너입니다.
+       · 카카오 애드핏 / 구글 애드센스도 이 #adfit-ad-slot 안에 그대로 붙여 넣으면 아래로 함께 내려갑니다.
 
        · 카카오 애드핏 (320x100 예시)
          <script src="//t1.kakaocdn.net/kas/static/ba.min.js" async></script>
@@ -1036,8 +1052,26 @@
          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-발급ID" data-ad-slot="발급슬롯" data-ad-format="auto" data-full-width-responsive="true"></ins>
          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   -->
-  <div id="adfit-ad-slot" class="container" style="padding-top:0; padding-bottom:0;">
-    광고 영역
+  <div id="adfit-ad-slot" class="container">
+    <div class="ad-banner-frame" id="ad-banner-frame">
+      <div class="ad-banner-head">
+        <span class="ad-tag">AD</span>
+        <span>쿠팡 파트너스 · 여행 준비물 추천</span>
+      </div>
+      <div class="ad-banner-stage">
+        <div class="ad-banner-inner" id="ad-banner-inner">
+          <script src="https://ads-partners.coupang.com/g.js"></script>
+          <script>
+            if (window.PartnersCoupang && window.PartnersCoupang.G) {
+              new PartnersCoupang.G({"id":1061744,"template":"carousel","trackingCode":"AF2372419","width":"320","height":"100","tsource":""});
+            }
+          </script>
+        </div>
+      </div>
+      <div class="disclosure" style="padding:8px 4px 0;">
+        이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+      </div>
+    </div>
   </div>
 
   <!-- City / GPS Detail Sheet -->
@@ -1347,6 +1381,18 @@
     const initChip = Array.from(document.querySelectorAll(".dose-chip")).find(c => c.innerText.startsWith(dose + "mg"));
     setDose(dose, initChip);
     loadChks();
+  </script>
+
+  <!-- 쿠팡 다이나믹 배너가 (광고 차단·미니앱 샌드박스 등으로) 그려지지 않으면 빈 박스가 남지 않게 숨김 -->
+  <script>
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        const inner = document.getElementById("ad-banner-inner");
+        const frame = document.getElementById("ad-banner-frame");
+        if (!inner || !frame) return;
+        if (!inner.querySelector("iframe, ins, img, a, div, table")) frame.style.display = "none";
+      }, 2500);
+    });
   </script>
 
   <!-- PWA: 서비스 워커 등록 (홈 화면에 추가하면 앱처럼 열림) -->
