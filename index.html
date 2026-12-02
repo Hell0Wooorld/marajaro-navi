@@ -1684,8 +1684,8 @@
       if (gpsFollow) {
         try {
           gpsMap.fitBounds(L.latLngBounds([[lat, lng], [h.lat, h.lng]]), {
-            paddingTopLeft: [30, 46],
-            paddingBottomRight: [30, 46],
+            paddingTopLeft: [28, 88],
+            paddingBottomRight: [28, 44],
             maxZoom: d > 2000 ? 13 : 16,
             animate: !!refit
           });
