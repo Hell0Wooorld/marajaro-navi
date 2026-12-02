@@ -1451,14 +1451,14 @@
 
     const GPS_TILE_SETS = [
       {
-        url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-        opts: { subdomains: "abcd" },
-        attr: "&copy; OpenStreetMap &copy; CARTO"
-      },
-      {
         url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
         opts: {},
         attr: "&copy; OpenStreetMap"
+      },
+      {
+        url: "https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",
+        opts: { subdomains: "abc" },
+        attr: "&copy; OpenStreetMap &middot; HOT"
       }
     ];
 
@@ -1673,11 +1673,11 @@
 
       if (gpsFollow) {
         try {
-          if (d > 2000) {
-            gpsMap.fitBounds(L.latLngBounds([[lat, lng], [h.lat, h.lng]]), { padding: [34, 34], maxZoom: 14, animate: !!refit });
-          } else {
-            gpsMap.setView([lat, lng], 16, { animate: true });
-          }
+          gpsMap.fitBounds(L.latLngBounds([[lat, lng], [h.lat, h.lng]]), {
+            padding: [40, 40],
+            maxZoom: d > 2000 ? 13 : 17,
+            animate: !!refit
+          });
         } catch (e) {}
       }
     }
