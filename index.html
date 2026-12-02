@@ -513,7 +513,7 @@
     .gps-recenter {
       position: absolute;
       right: 10px;
-      top: 10px;
+      bottom: 24px;
       z-index: 500;
       background: #fff;
       border: 2px solid var(--ink);
@@ -1684,7 +1684,8 @@
       if (gpsFollow) {
         try {
           gpsMap.fitBounds(L.latLngBounds([[lat, lng], [h.lat, h.lng]]), {
-            padding: [40, 40],
+            paddingTopLeft: [30, 46],
+            paddingBottomRight: [30, 46],
             maxZoom: d > 2000 ? 13 : 17,
             animate: !!refit
           });
