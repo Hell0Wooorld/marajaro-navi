@@ -603,7 +603,7 @@
       position: absolute;
       left: 0;
       top: 0;
-      transform: translate(-50%, calc(-100% - 10px));
+      transform: translate(-50%, calc(-100% - 14px));
       max-width: 210px;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -616,12 +616,10 @@
       white-space: nowrap;
       box-shadow: 2px 2px 0 var(--ink);
     }
-    .gps-dest-pin::after {
-      content: "";
+    .gps-dest-anchor {
       position: absolute;
-      left: 50%;
-      margin-left: -7px;
-      bottom: -14px;
+      left: -6px;
+      top: -6px;
       width: 10px;
       height: 10px;
       background: var(--yellow);
@@ -1621,7 +1619,7 @@
         keyboard: false,
         icon: L.divIcon({
           className: "gps-dest-icon",
-          html: `<div class="gps-dest-pin">🏥 ${h.name}</div>`,
+          html: `<div class="gps-dest-anchor"></div><div class="gps-dest-pin">🏥 ${h.name}</div>`,
           iconSize: [0, 0],
           iconAnchor: [0, 0]
         })
