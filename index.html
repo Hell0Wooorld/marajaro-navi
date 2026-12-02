@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>🧭 마라자로 내비</title>
+  <meta name="description" content="칭다오·옌타이·상하이 당일치기 원정 병원·약국·길찾기와 중국어 카드, 출국 준비물까지 한 화면에.">
+
+  <!-- PWA / 홈 화면 추가 -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#FAF9F5">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="마라자로내비">
+  <style>
+    :root {
+      --bg: #FAF7F0;
+      --surface: #FFFFFF;
+      --ink: #18181B;
+      --ink-muted: #71717A;
+      --yellow: #FFD12E;
+      --blue: #3B82F6;
+      --coral: #FF6B5B;
+      --mint: #2EC4B6;
+      --orange: #FF9F1C;
+      --lavender: #B392F0;
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(24, 24, 27, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24, 24, 27, 0.04) 1px, transparent 1px);
+      background-size: 26px 26px;
+      color: var(--ink);
+      line-height: 1.45;
+      min-height: 100vh;
+      padding-bottom: calc(115px + env(safe-area-inset-bottom));
+    }
+
+    .container {
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 20px 18px;
+    }
+
+    /* Top Title Banner with Pen Illustration */
+    .top-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding: 18px 18px;
+      border-radius: 22px;
+      background-color: #FAF7F0;
+      background-image: url('pen-banner.png');
+      background-size: cover;
+      background-position: center 45%;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+    .top-bar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(250,247,240,0.72) 0%, rgba(250,247,240,0.22) 60%, rgba(250,247,240,0.45) 100%);
+      pointer-events: none;
+    }
+    .page-title {
+      position: relative;
+      z-index: 1;
+      font-family: "Black Han Sans", "Do Hyeon", Pretendard, sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      font-style: italic;
+      transform: skewX(-10deg);
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-shadow:
+        2px 2px 0 #FFFFFF,
+        -2px -2px 0 #FFFFFF,
+        2px -2px 0 #FFFFFF,
+        -2px 2px 0 #FFFFFF,
+        0 4px 10px rgba(0,0,0,0.12);
+    }
+    .dose-pill-top {
+      position: relative;
+      z-index: 1;
+      background: var(--ink);
+      color: #fff;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    }
+    .hero-text h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .hero-text p {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+    .hero-img {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Compact Dose Selector */
+    .dose-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .dose-chip {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 10px 4px;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+      transition: all 0.15s;
+    }
+    .dose-chip span {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .dose-chip.selected {
+      background: var(--ink);
+      color: #fff;
+    }
+    .dose-chip.selected span { color: #D4D4D8; }
+
+    /* City Folder Grid (Unified & Bold) */
+    .section-label {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+      padding-left: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .folder-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .folder-card {
+      border-radius: 24px;
+      padding: 20px 18px;
+      min-height: 154px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      border: 2px solid rgba(24, 24, 27, 0.08);
+    }
+    .folder-card:active { transform: scale(0.97); }
+    .folder-card.yellow { background: #FFE885; color: var(--ink); }
+    .folder-card.blue   { background: #BAE6FD; color: var(--ink); }
+    .folder-card.coral  { background: #FECDD3; color: var(--ink); }
+    .folder-card.mint   { background: #A7F3D0; color: var(--ink); }
+
+    .folder-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .city-symbol-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .city-arrow-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(24, 24, 27, 0.1);
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: var(--ink);
+    }
+    .folder-name {
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .folder-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #374151;
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    /* Speech Bubble Cards */
+    .bubble-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .chat-bubble {
+      border-radius: 24px;
+      padding: 16px 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+      transition: transform 0.12s;
+    }
+    .chat-bubble:active { transform: scale(0.98); }
+    .chat-bubble.coral  { background: var(--coral); color: #fff; }
+    .chat-bubble.yellow { background: var(--yellow); color: var(--ink); }
+    .chat-bubble.orange { background: var(--orange); color: #fff; }
+
+    .bubble-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .bubble-title { font-size: 1rem; font-weight: 900; }
+    .bubble-badge {
+      background: rgba(255,255,255,0.28);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+    .chat-bubble.yellow .bubble-badge { background: rgba(0,0,0,0.1); }
+    .bubble-sub { font-size: 0.8rem; opacity: 0.92; font-weight: 600; }
+
+    /* Clean Cards */
+    .clean-card {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 15px 18px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+      cursor: pointer;
+    }
+    .clean-card:active { transform: scale(0.99); }
+    .clean-card-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .clean-card-sub { font-size: 0.78rem; color: var(--ink-muted); margin-top: 3px; }
+
+    /* App Guide Cards in Prep Tab */
+    .app-card {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 15px 16px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+    }
+    .app-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .app-name {
+      font-size: 0.98rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .app-badge {
+      background: #F4F4F5;
+      color: var(--ink);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+    .app-badge.must {
+      background: var(--yellow);
+    }
+    .app-desc {
+      font-size: 0.8rem;
+      color: #3F3F46;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .store-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .store-pill {
+      background: #FAF7F0;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .store-pill span {
+      display: block;
+      font-size: 0.65rem;
+      color: var(--ink-muted);
+      margin-bottom: 1px;
+    }
+
+    /* Ad Slot */
+    .ad-slot {
+      background: #F4F4F5;
+      border: 1.5px dashed #D4D4D8;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ad-tag {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: #71717A;
+      background: #E4E4E7;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Detail Bottom Sheet */
+    .sheet-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .sheet-overlay.active { display: flex; }
+    .sheet-box {
+      background: var(--surface);
+      width: 100%;
+      max-width: 620px;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 28px 28px 0 0;
+      padding: 22px 20px calc(28px + env(safe-area-inset-bottom));
+      animation: slideUp 0.2s ease-out;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      background: #D4D4D8;
+      border-radius: 999px;
+      margin: 0 auto 16px;
+    }
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+    .sheet-close {
+      background: #F4F4F5;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .hosp-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .hosp-pill {
+      background: #F4F4F5;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hosp-pill.active { background: var(--ink); color: #fff; }
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .mini-stat {
+      background: #FAF7F0;
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .mini-stat strong { display: block; font-size: 0.92rem; }
+    .mini-stat span { font-size: 0.68rem; color: var(--ink-muted); font-weight: 600; }
+
+    .pharm-card {
+      background: #EFF6FF;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+    }
+    .sheet-steps { font-size: 0.84rem; color: #3F3F46; line-height: 1.6; margin-bottom: 16px; }
+    .sheet-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-pill {
+      padding: 13px;
+      border-radius: 16px;
+      border: none;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      color: var(--ink);
+      background: #F4F4F5;
+    }
+    .btn-pill.primary { background: var(--ink); color: #fff; }
+
+    /* Fullscreen Speak Modal */
+    .speak-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--yellow);
+      z-index: 120;
+      padding: 24px;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .speak-modal.active { display: flex; }
+    .speak-card {
+      background: var(--surface);
+      border-radius: 26px;
+      padding: 28px 22px;
+      text-align: center;
+      margin: auto 0;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    }
+
+    /* Floating Pill Bottom Nav Bar (Larger Font Size!) */
+    .floating-nav {
+      position: fixed;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--surface);
+      padding: 7px 10px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.14);
+      z-index: 60;
+      width: max-content;
+      max-width: 94vw;
+    }
+    .nav-pill-btn {
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .nav-pill-btn.active {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    /* 추천 준비물 (제휴 링크) */
+    .aff-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .aff-item {
+      display: block;
+      background: #FAF7F0;
+      border-radius: 14px;
+      padding: 11px 12px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: transform 0.12s;
+    }
+    .aff-item:active { transform: scale(0.97); }
+    .aff-item strong { display: block; font-size: 0.86rem; font-weight: 900; letter-spacing: -0.01em; }
+    .aff-item span { display: block; font-size: 0.7rem; color: #52525B; font-weight: 600; margin-top: 3px; line-height: 1.35; }
+    .aff-item em { display: block; font-size: 0.68rem; font-weight: 800; color: var(--blue); font-style: normal; margin-top: 7px; }
+    .disclosure {
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      padding: 2px 4px 0;
+    }
+
+    /* 하단 광고 배너 (카카오 애드핏 / 애드센스) */
+    #adfit-ad-slot {
+      margin: 20px auto 0;
+      min-height: 64px;
+      border-radius: 16px;
+      background: #F4F4F5;
+      border: 1.5px dashed #E4E4E7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px 14px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #A1A1AA;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="top-bar">
+      <div class="page-title" id="main-title">마라자로 내비</div>
+      <div class="dose-pill-top" id="header-dose-pill">2.5mg · 약 6.5만</div>
+    </div>
+
+    <!-- TAB 1: HOME / FOLDERS -->
+    <div id="view-nav">
+      <div class="hero-card">
+        <div class="hero-text">
+          <h2>당일치기 원정, 가볍게 출발! ✈️</h2>
+          <p>용량만 고르고 아래 지역 폴더를 누르면<br>병원·가까운 약국·길찾기가 바로 열려요.</p>
+        </div>
+        <img src="travelers.png" alt="여행 캐릭터" class="hero-img">
+      </div>
+
+      <div class="dose-row">
+        <div class="dose-chip selected" onclick="setDose('2.5', this)">2.5mg<span>약 6.5만</span></div>
+        <div class="dose-chip" onclick="setDose('5', this)">5mg<span>약 11.1만</span></div>
+        <div class="dose-chip" onclick="setDose('7.5', this)">7.5mg<span>약 15.1만</span></div>
+        <div class="dose-chip" onclick="setDose('10', this)">10mg<span>약 18.8만</span></div>
+      </div>
+
+      <div class="section-label"><span>어디로 가실래요? (지역별 길찾기)</span></div>
+      <div class="folder-grid">
+        <div class="folder-card yellow" onclick="openCitySheet('qingdao')">
+          <div class="folder-top-row">
+            <div class="city-symbol-badge" title="칭다오 맥주 & 잔교">🍺</div>
+            <div class="city-arrow-pill">1시간 20분 ➔</div>
+          </div>
+          <div>
+            <div class="folder-name">칭다오</div>
+            <div class="folder-sub">한국어 시립병원 · 대면 처방 성지</div>
+          </div>
+        </div>
+
+        <div class="folder-card blue" onclick="openCitySheet('yantai')">
+          <div class="folder-top-row">
+            <div class="city-symbol-badge" title="옌타이 사과 & 항구">🍎</div>
+            <div class="city-arrow-pill">1시간 10분 ➔</div>
+          </div>
+          <div>
+            <div class="folder-name">옌타이</div>
+            <div class="folder-sub">최단 비행 · 위황딩 병원 & 약국</div>
+          </div>
+        </div>
+
+        <div class="folder-card coral" onclick="openCitySheet('shanghai')">
+          <div class="folder-top-row">
+            <div class="city-symbol-badge" title="상하이 동방명주 타워">🗼</div>
+            <div class="city-arrow-pill">2시간 ➔</div>
+          </div>
+          <div>
+            <div class="folder-name">상하이</div>
+            <div class="folder-sub">통역 지원 국제병원 · 당일 복귀</div>
+          </div>
+        </div>
+
+        <div class="folder-card mint" onclick="openGpsSheet()">
+          <div class="folder-top-row">
+            <div class="city-symbol-badge" title="실시간 GPS 나침반">📍</div>
+            <div class="city-arrow-pill">실시간 ➔</div>
+          </div>
+          <div>
+            <div class="folder-name">내 위치</div>
+            <div class="folder-sub">걸으면서 목적지 거리·방향 확인</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 추천 준비물 바로가기 (예전 광고 자리 → 준비 탭으로 이동) -->
+      <div class="ad-slot" style="background:#FFFFFF; border:1.5px solid #F4F4F5; cursor:pointer;" onclick="goPrep()">
+        <div>
+          <span class="ad-tag" style="background:#FFE885; color:#18181B;">🎒 준비물</span>
+          <div style="font-size: 0.82rem; font-weight: 800; margin-top: 3px;">보냉백 · 아이스팩 · 중국 eSIM 한 번에 챙기기</div>
+        </div>
+        <span style="font-size: 0.78rem; font-weight: 800;">보기 ➔</span>
+      </div>
+    </div>
+
+    <!-- TAB 2: POPULAR ROUTES (Updated every 12h) -->
+    <div id="view-hot" style="display: none;">
+      <div class="section-label">
+        <span>스레드 · X 인기 당일치기 루트</span>
+        <span style="font-size: 0.7rem; background:#E4E4E7; padding:2px 7px; border-radius:999px;">🔄 12시간마다 갱신</span>
+      </div>
+      <div id="hot-routes-list" class="bubble-list">
+        <div class="chat-bubble coral" onclick="openCitySheet('qingdao', 0)">
+          <div class="bubble-top">
+            <div class="bubble-title">🥇 칭다오 시립병원 국제부</div>
+            <div class="bubble-badge">초보 1위</div>
+          </div>
+          <div class="bubble-sub">한국어 가능 · 진찰료 100위안 · 왕복 4.5시간 컷</div>
+        </div>
+
+        <div class="chat-bubble yellow" onclick="openCitySheet('yantai', 0)">
+          <div class="bubble-top">
+            <div class="bubble-title">🥈 옌타이 위황딩 병원</div>
+            <div class="bubble-badge">최단 비행</div>
+          </div>
+          <div class="bubble-sub">항공권 최저 · 공항에서 35분 · 정문 앞 약국 연계</div>
+        </div>
+
+        <div class="chat-bubble orange" onclick="openCitySheet('shanghai', 0)">
+          <div class="bubble-top">
+            <div class="bubble-title">🥉 상하이 자후이 국제병원</div>
+            <div class="bubble-badge">통역·편함</div>
+          </div>
+          <div class="bubble-sub">대기 짧음 · 해외환자부 통역 · 밤 비행기 복귀</div>
+        </div>
+      </div>
+      <div style="font-size:0.72rem; color:var(--ink-muted); text-align:right; margin-top:8px;" id="hot-updated-at">
+        마지막 반영: 2026-12-03 00:30 KST
+      </div>
+
+      <!-- 광고 자리: 항공권·숙소 제휴 링크(트립닷컴, 쿠팡 파트너스)를 발급받으면 아래 주석을 풀고 href 를 채워 주세요.
+      <a class="ad-slot" href="제휴링크" target="_blank" rel="noopener sponsored" style="text-decoration:none; color:inherit;">
+        <div>
+          <span class="ad-tag">AD</span>
+          <div style="font-size:0.8rem; font-weight:700; margin-top:3px;">칭다오·옌타이 당일치기 최저가 항공권</div>
+        </div>
+        <span style="font-size:0.78rem; font-weight:800;">예약 ➔</span>
+      </a>
+      -->
+      <div class="ad-slot" style="margin-top: 14px; justify-content:center;">
+        <span style="font-size: 0.72rem; font-weight: 700; color: #A1A1AA;">광고 · 제휴 배너 자리</span>
+      </div>
+    </div>
+
+    <!-- TAB 3: TRANSLATE CARDS (번역) -->
+    <div id="view-speak" style="display: none;">
+      <div class="section-label"><span>터치하면 크게 보여줄 수 있어요 (<span id="speak-dose-txt">2.5mg</span>)</span></div>
+      <div id="phrase-list"></div>
+    </div>
+
+    <!-- TAB 4: PREP & APPS GUIDE (준비) -->
+    <div id="view-check" style="display: none;">
+      <div class="section-label"><span>📱 출국 전 미리 깔아갈 필수 어플</span></div>
+
+      <div class="app-card">
+        <div class="app-head">
+          <div class="app-name">💳 알리페이 (支付宝)</div>
+          <span class="app-badge must">필수 1순위</span>
+        </div>
+        <div class="app-desc">병원비·약값 결제부터 지하철 QR, 디디 택시 호출까지 하나로 해결. 출국 전 여권 실명인증 + 트래블로그/신용카드 연결 필수!</div>
+        <div class="store-row">
+          <div class="store-pill"><span>🤖 안드로이드</span>Alipay</div>
+          <div class="store-pill"><span>🍎 아이폰</span>Alipay</div>
+        </div>
+      </div>
+
+      <div class="app-card">
+        <div class="app-head">
+          <div class="app-name">🗺️ 고덕지도 / 가오덕지도 (高德地图)</div>
+          <span class="app-badge must">길찾기 필수</span>
+        </div>
+        <div class="app-desc">중국은 구글맵·네이버지도가 안 돼요. 병원·약국 도보 길찾기 및 이 앱의 '길찾기' 버튼과 바로 연동됩니다.</div>
+        <div class="store-row">
+          <div class="store-pill"><span>🤖 안드로이드</span>Amap (또는 高德地图)</div>
+          <div class="store-pill"><span>🍎 아이폰</span>Amap / 高德地图</div>
+        </div>
+      </div>
+
+      <div class="app-card">
+        <div class="app-head">
+          <div class="app-name">💬 위챗 (WeChat / 微信)</div>
+          <span class="app-badge must">예약·소통</span>
+        </div>
+        <div class="app-desc">공립병원 괘호(진료예약), 한국어 통역 문의, 비상시 여분 결제수단(위챗페이)으로 꼭 필요합니다.</div>
+        <div class="store-row">
+          <div class="store-pill"><span>🤖 안드로이드</span>WeChat</div>
+          <div class="store-pill"><span>🍎 아이폰</span>WeChat</div>
+        </div>
+      </div>
+
+      <div class="app-card">
+        <div class="app-head">
+          <div class="app-name">🚖 디디추싱 (DiDi) <span style="font-size:0.75rem; font-weight:600; color:var(--ink-muted);">[추가 추천]</span></div>
+          <span class="app-badge">택시 호출</span>
+        </div>
+        <div class="app-desc">중국판 카카오택시! 영어로 목적지 찍고 알리페이로 자동 결제돼서 바가지 걱정 없어요. *(알리페이 앱 안에서도 바로 실행 가능)*</div>
+        <div class="store-row">
+          <div class="store-pill"><span>🤖 안드로이드</span>DiDi Rider (또는 알리페이 내 DiDi)</div>
+          <div class="store-pill"><span>🍎 아이폰</span>DiDi / 滴滴出行</div>
+        </div>
+      </div>
+
+      <div class="app-card">
+        <div class="app-head">
+          <div class="app-name">🗣️ 파파고 (Papago) <span style="font-size:0.75rem; font-weight:600; color:var(--ink-muted);">[추가 추천]</span></div>
+          <span class="app-badge">카메라 번역</span>
+        </div>
+        <div class="app-desc">병원 키오스크, 중국어 처방전·영수증·안내문을 카메라로 찍어 바로 번역할 때 필수예요.</div>
+        <div class="store-row">
+          <div class="store-pill"><span>🤖 안드로이드</span>파파고 (Papago)</div>
+          <div class="store-pill"><span>🍎 아이폰</span>Papago</div>
+        </div>
+      </div>
+
+      <div class="app-card">
+        <div class="app-head">
+          <div class="app-name">🛍️ 징둥(京东) · 타오바오(淘宝)</div>
+          <span class="app-badge">시세·재고 확인</span>
+        </div>
+        <div class="app-desc">현지 약국별 마운자로(穆峰达) 시세와 재고를 미리 훑어보거나, 나중에 1박 이상 호텔 택배 주문할 때 씁니다.</div>
+        <div class="store-row">
+          <div class="store-pill"><span>🤖 안드로이드</span>JD.com / Taobao</div>
+          <div class="store-pill"><span>🍎 아이폰</span>京东 / 淘宝 (Taobao)</div>
+        </div>
+      </div>
+
+      <div class="section-label" style="margin-top: 18px;"><span>🎒 출국 · 세관 체크리스트</span></div>
+      <div class="clean-card" onclick="toggleChk(1)">
+        <div class="clean-card-title"><span>여권 원본 & 유효기간 6개월</span><span id="chk-icon-1">⬜</span></div>
+        <div class="clean-card-sub">무비자 30일 입국 · 병원 진료카드 발급 필수</div>
+      </div>
+      <div class="clean-card" onclick="toggleChk(2)">
+        <div class="clean-card-title"><span>소형 보냉백 & 젤 아이스팩</span><span id="chk-icon-2">⬜</span></div>
+        <div class="clean-card-sub">귀국 시 반드시 기내 휴대 (위탁 수하물 동결 주의)</div>
+      </div>
+      <div class="clean-card" onclick="toggleChk(3)">
+        <div class="clean-card-title"><span>자가사용 3개월분 & 처방전·영수증</span><span id="chk-icon-3">⬜</span></div>
+        <div class="clean-card-sub">1인 3펜(12회분) 권장 · 한국 세관 증빙용</div>
+      </div>
+
+      <div class="section-label" style="margin-top: 18px;">
+        <span>🧊 추천 준비물</span>
+        <span style="font-size:0.7rem; background:#E4E4E7; padding:2px 7px; border-radius:999px;">쿠팡에서 찾기</span>
+      </div>
+      <div class="app-card" style="padding: 12px;">
+        <div class="aff-grid">
+          <!-- 제휴 링크 교체 지점: 각 a 태그의 href 만 쿠팡 파트너스 링크로 바꾸면 그대로 수익 링크가 됩니다. -->
+          <a class="aff-item" href="https://www.coupang.com/np/search?q=%EB%B3%B4%EB%83%89%EB%B0%B1%20%EC%86%8C%ED%98%95" target="_blank" rel="noopener sponsored">
+            <strong>🧊 기내용 보냉백</strong>
+            <span>펜 3개가 들어가는 소형 · 기내 반입용</span>
+            <em>쿠팡에서 찾기 ↗</em>
+          </a>
+          <a class="aff-item" href="https://www.coupang.com/np/search?q=%EC%95%84%EC%9D%B4%EC%8A%A4%ED%8C%A9%20%EC%A0%A4" target="_blank" rel="noopener sponsored">
+            <strong>❄️ 젤 아이스팩</strong>
+            <span>액체 검사 통과 · 오래 가는 것</span>
+            <em>쿠팡에서 찾기 ↗</em>
+          </a>
+          <a class="aff-item" href="https://www.coupang.com/np/search?q=%EC%A4%91%EA%B5%AD%20eSIM" target="_blank" rel="noopener sponsored">
+            <strong>📱 중국 eSIM</strong>
+            <span>한국 번호 그대로 · 개통 대기 없이</span>
+            <em>쿠팡에서 찾기 ↗</em>
+          </a>
+          <a class="aff-item" href="https://www.coupang.com/np/search?q=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC%20%EB%8C%80%EC%9A%A9%EB%9F%89" target="_blank" rel="noopener sponsored">
+            <strong>🔋 보조배터리</strong>
+            <span>하루 종일 지도·번역 켜두기</span>
+            <em>쿠팡에서 찾기 ↗</em>
+          </a>
+        </div>
+        <div class="disclosure" style="margin-top: 10px;">
+          지금은 쿠팡 검색 결과로 연결돼요. 일부 링크는 제휴 링크이며, 그 링크로 구매하면 수수료를 받을 수 있습니다.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 하단 광고 배너 (카카오 애드핏 / 애드센스) =====
+       발급받은 광고 단위 코드를 아래 #adfit-ad-slot 안에 그대로 붙여 넣으면 됩니다.
+
+       · 카카오 애드핏 (320x100 예시)
+         <script src="//t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+         <ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-발급ID" data-ad-width="320" data-ad-height="100"></ins>
+
+       · 구글 애드센스 (반응형 예시)
+         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-발급ID" data-ad-slot="발급슬롯" data-ad-format="auto" data-full-width-responsive="true"></ins>
+         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  -->
+  <div id="adfit-ad-slot" class="container" style="padding-top:0; padding-bottom:0;">
+    광고 영역
+  </div>
+
+  <!-- City / GPS Detail Sheet -->
+  <div class="sheet-overlay" id="sheet-overlay" onclick="closeSheet()">
+    <div class="sheet-box" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div id="sheet-content"></div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Speak Modal -->
+  <div class="speak-modal" id="speak-modal" onclick="closeSpeakModal()">
+    <button style="align-self:flex-end; background:#fff; border:none; padding:8px 16px; border-radius:999px; font-weight:900; cursor:pointer;" onclick="closeSpeakModal()">닫기 ✕</button>
+    <div class="speak-card" onclick="event.stopPropagation()">
+      <div style="font-size:0.85rem; color:var(--ink-muted); font-weight:700; margin-bottom:12px;" id="modal-hint">보여주세요</div>
+      <div style="font-size:1.8rem; font-weight:900; line-height:1.35; margin-bottom:14px;" id="modal-zh"></div>
+      <div style="font-size:0.95rem; font-weight:700; color:#3F3F46; white-space:pre-line;" id="modal-ko"></div>
+    </div>
+    <div style="text-align:center; font-size:0.82rem; font-weight:700;">화면을 누르면 닫힙니다</div>
+  </div>
+
+  <!-- Floating Pill Bottom Nav (Larger Font Size) -->
+  <div class="floating-nav">
+    <div class="nav-pill-btn active" onclick="switchView('nav', this, '마라자로 내비')">🧭 내비</div>
+    <div class="nav-pill-btn" onclick="switchView('hot', this, '인기 루트')">🔥 인기</div>
+    <div class="nav-pill-btn" onclick="switchView('speak', this, '번역 카드')">🗣️ 번역</div>
+    <div class="nav-pill-btn" onclick="switchView('check', this, '준비·어플')">🎒 준비</div>
+  </div>
+
+  <script>
+    const DOSE_INFO = {
+      "2.5": { py: "2.5하오커", cny: "324위안", krw: "약 6.5만" },
+      "5":   { py: "5하오커",   cny: "551위안", krw: "약 11.1만" },
+      "7.5": { py: "7.5하오커", cny: "752위안", krw: "약 15.1만" },
+      "10":  { py: "10하오커",  cny: "937위안", krw: "약 18.8만" }
+    };
+
+    const CITIES = {
+      qingdao: {
+        name: "칭다오",
+        hospitals: [
+          {
+            name: "시립병원 동원 국제부",
+            fee: "100위안",
+            time: "4.5시간",
+            lat: 36.0631, lng: 120.3917,
+            pharm: "원내 약국 / 정문 옆 국대약방 (도보 3분)",
+            steps: "1. 자오둥 공항 → 택시 50분(120위안)<br>2. 동원 B동 2층 국제외래 (한국어 간호사 접수)<br>3. 처방·수납 후 원내 약국(또는 정문 약국) 수령",
+            taxiZh: "师傅，请去青岛市市立医院（东院）国际门诊。\n地址：市南区东海中路5号。",
+            taxiKo: "칭다오 시립병원 동원 국제진료소로 가주세요."
+          },
+          {
+            name: "칭다오대학 부속병원",
+            fee: "약 50위안",
+            time: "5시간",
+            lat: 36.0668, lng: 120.3266,
+            pharm: "원내 약제부 / 도보 4분 정식 처방 약국",
+            steps: "1. 자오둥 공항 → 시남구 택시 55분<br>2. 외국인 창구 여권 접수 → 내분비과<br>3. 처방전·영수증 챙겨 약국 수령",
+            taxiZh: "师傅，请去青岛大学附属医院（市南院区）国际医疗部。\n地址：市南区江苏路16号。",
+            taxiKo: "칭다오대학 부속병원 시남원구 국제의료부로 가주세요."
+          }
+        ]
+      },
+      yantai: {
+        name: "옌타이",
+        hospitals: [
+          {
+            name: "옌타이 위황딩 병원",
+            fee: "약 20위안",
+            time: "4시간",
+            lat: 37.5345, lng: 121.3913,
+            pharm: "원내 약국 / 정문 맞은편 국대약방 (도보 2분)",
+            steps: "1. 펑라이 공항 → 병원 택시 35분(80위안)<br>2. 1층 여권 접수 → 내분비과 진료<br>3. 원내 or 맞은편 국대약방 수령 후 복귀",
+            taxiZh: "师傅，请去烟台毓璜顶医院门诊部。\n地址：芝罘区毓璜顶东路20号。",
+            taxiKo: "옌타이 위황딩 병원 외래로 가주세요."
+          }
+        ]
+      },
+      shanghai: {
+        name: "상하이",
+        hospitals: [
+          {
+            name: "상하이 자후이 국제병원",
+            fee: "1,200위안",
+            time: "5시간",
+            lat: 31.1687, lng: 121.4045,
+            pharm: "자후이 원내 자체 약제부 (즉시 수령)",
+            steps: "1. 홍차오(25분) / 푸동(50분) 공항 이동<br>2. 해외환자부 통역 지원 진료<br>3. 원내 약국 수령 후 당일 밤 비행기 복귀",
+            taxiZh: "师傅，请去上海嘉会国际医院。\n地址：徐汇区桂平路689号。",
+            taxiKo: "상하이 자후이 국제병원으로 가주세요."
+          },
+          {
+            name: "상하이 제1인민병원",
+            fee: "약 50위안",
+            time: "5.5시간",
+            lat: 31.2536, lng: 121.4847,
+            pharm: "국약홀딩스 쓰촨베이루 약국 (도보 6분)",
+            steps: "1. 공항 → 쓰촨베이루역 (지하철 10호선)<br>2. 여권 접수 후 공립 최저가 처방<br>3. 원내 or 도보 6분 국약홀딩스 수령",
+            taxiZh: "师傅，请去上海市第一人民医院（北院）门诊部。\n地址：虹口区武进路85号。",
+            taxiKo: "상하이 제1인민병원 북원 외래로 가주세요."
+          }
+        ]
+      }
+    };
+
+    let dose = localStorage.getItem("marajaro_dose") || "2.5";
+    if (!DOSE_INFO[dose]) dose = "2.5";
+    let activeCity = "qingdao";
+    let activeHosp = 0;
+    let watchId = null;
+
+    function switchView(id, el, title) {
+      document.querySelectorAll(".nav-pill-btn").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+      document.getElementById("main-title").innerText = title;
+      ["nav", "hot", "speak", "check"].forEach(v => {
+        document.getElementById("view-" + v).style.display = (v === id) ? "block" : "none";
+      });
+    }
+
+    function goPrep() {
+      const btn = document.querySelectorAll(".nav-pill-btn")[3];
+      switchView("check", btn, "준비·어플");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setDose(d, el) {
+      dose = d;
+      localStorage.setItem("marajaro_dose", d);
+      document.querySelectorAll(".dose-chip").forEach(c => c.classList.remove("selected"));
+      if (el) el.classList.add("selected");
+      document.getElementById("header-dose-pill").innerText = `${d}mg · ${DOSE_INFO[d].krw}`;
+      document.getElementById("speak-dose-txt").innerText = `${d}mg`;
+      renderPhrases();
+    }
+
+    function openCitySheet(cityKey, hospIdx = 0) {
+      activeCity = cityKey;
+      activeHosp = hospIdx;
+      renderCitySheet();
+      document.getElementById("sheet-overlay").classList.add("active");
+    }
+
+    function renderCitySheet() {
+      const city = CITIES[activeCity];
+      const h = city.hospitals[activeHosp];
+      const dInfo = DOSE_INFO[dose];
+      const mapUrl = `https://uri.amap.com/navigation?to=${h.lng},${h.lat},${encodeURIComponent(h.name)}&mode=walk&coordinate=gaode`;
+
+      document.getElementById("sheet-content").innerHTML = `
+        <div class="sheet-head">
+          <div>
+            <div style="font-size:1.25rem; font-weight:900;">${city.name} 당일치기</div>
+            <div style="font-size:0.8rem; color:var(--ink-muted); font-weight:600;">${h.name}</div>
+          </div>
+          <button class="sheet-close" onclick="closeSheet()">✕</button>
+        </div>
+        <div class="hosp-tabs">
+          ${city.hospitals.map((item, i) => `
+            <div class="hosp-pill ${i === activeHosp ? 'active' : ''}" onclick="activeHosp=${i}; renderCitySheet();">${item.name}</div>
+          `).join("")}
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat"><strong>${dInfo.krw}</strong><span>${dose}mg (${dInfo.cny})</span></div>
+          <div class="mini-stat"><strong>${h.fee}</strong><span>진찰료</span></div>
+          <div class="mini-stat"><strong>${h.time}</strong><span>왕복 예상</span></div>
+        </div>
+        <div class="pharm-card">
+          <strong>💊 가장 가까운 약국</strong><br>
+          ${h.pharm}
+        </div>
+        <div class="sheet-steps">${h.steps}</div>
+        <div class="sheet-btns">
+          <button class="btn-pill" onclick="showBigModal('${h.taxiZh.replace(/\n/g, '\\n')}', '${h.taxiKo}', '택시 기사님께 보여주세요')">🚖 택시 카드</button>
+          <a class="btn-pill primary" href="${mapUrl}" target="_blank">🗺️ 가오덕 길찾기</a>
+        </div>
+      `;
+    }
+
+    function openGpsSheet() {
+      const h = CITIES[activeCity].hospitals[activeHosp];
+      document.getElementById("sheet-content").innerHTML = `
+        <div class="sheet-head">
+          <div>
+            <div style="font-size:1.2rem; font-weight:900;">📡 실시간 GPS 추적</div>
+            <div style="font-size:0.8rem; color:var(--ink-muted);">목표: ${CITIES[activeCity].name} ${h.name}</div>
+          </div>
+          <button class="sheet-close" onclick="closeSheet()">✕</button>
+        </div>
+        <div style="background:#FAF7F0; border-radius:18px; padding:20px; text-align:center; margin-bottom:14px;">
+          <div id="gps-arrow" style="font-size:2.4rem; margin-bottom:6px; transition:transform 0.3s;">⬆️</div>
+          <div id="gps-dist" style="font-size:1.25rem; font-weight:900;">위치 대기 중</div>
+          <div id="gps-coords" style="font-size:0.75rem; color:var(--ink-muted); margin-top:4px;">아래 버튼을 눌러 GPS를 켜세요</div>
+        </div>
+        <button class="btn-pill primary" style="width:100%;" onclick="startGPS()">📍 내 걸음 실시간 추적 켜기</button>
+      `;
+      document.getElementById("sheet-overlay").classList.add("active");
+    }
+
+    function startGPS() {
+      if (!navigator.geolocation) {
+        document.getElementById("gps-dist").innerText = "GPS 미지원 기기";
+        return;
+      }
+      if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+      document.getElementById("gps-dist").innerText = "위치 찾는 중...";
+      watchId = navigator.geolocation.watchPosition((pos) => {
+        const h = CITIES[activeCity].hospitals[activeHosp];
+        const lat1 = pos.coords.latitude, lng1 = pos.coords.longitude;
+        const R = 6371e3, φ1 = lat1*Math.PI/180, φ2 = h.lat*Math.PI/180;
+        const Δφ = (h.lat-lat1)*Math.PI/180, Δλ = (h.lng-lng1)*Math.PI/180;
+        const a = Math.sin(Δφ/2)**2 + Math.cos(φ1)*Math.cos(φ2)*Math.sin(Δλ/2)**2;
+        const d = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+        const y = Math.sin(Δλ)*Math.cos(φ2);
+        const x = Math.cos(φ1)*Math.sin(φ2) - Math.sin(φ1)*Math.cos(φ2)*Math.cos(Δλ);
+        const brng = (Math.atan2(y, x)*180/Math.PI + 360) % 360;
+        const arrow = document.getElementById("gps-arrow");
+        if (arrow) arrow.style.transform = `rotate(${brng}deg)`;
+        const distEl = document.getElementById("gps-dist");
+        if (distEl) distEl.innerText = d >= 1000 ? `${(d/1000).toFixed(1)} km 남음` : `${Math.round(d)} m 남음`;
+        const coordEl = document.getElementById("gps-coords");
+        if (coordEl) coordEl.innerText = `현재: ${lat1.toFixed(4)}, ${lng1.toFixed(4)}`;
+      }, () => {
+        const distEl = document.getElementById("gps-dist");
+        if (distEl) distEl.innerText = "위치 권한을 허용해 주세요";
+      }, { enableHighAccuracy: true });
+    }
+
+    function closeSheet() {
+      document.getElementById("sheet-overlay").classList.remove("active");
+    }
+
+    function renderPhrases() {
+      const py = DOSE_INFO[dose].py;
+      const list = [
+        { ko: `마운자로 ${dose}mg 처방받고 싶어요`, zh: `我想开穆峰达（替尔泊肽）${dose}毫克处方。`, py: `워 샹 카이 무펑다 ${py} 추팡` },
+        { ko: "여권으로 임시 진료번호 만들어 주세요", zh: "我是韩国人，请用护照帮我建临时就诊卡。", py: "워 스 한궈런, 칭 융 후자오 방 워 지엔 린스 지우전카" },
+        { ko: `${dose}mg 지금 재고 있나요?`, zh: `自费购买，请问${dose}毫克现在有现货吗？`, py: `쯔페이 고우마이, 칭원 ${py} 시엔짜이 요우 시엔후오 마?` },
+        { ko: "처방전·영수증·펜 바늘 같이 주세요", zh: "请打印处方单和发票收据，还要买针头。", py: "칭 다인 추팡단 허 파퍄오 쇼우쥐, 하이야오 마이 전터우" },
+        { ko: "비행기 타야 해서 아이스팩 포장 부탁해요", zh: "需要带上飞机，请帮我放冰袋保温包装。", py: "쉬야오 다이샹 페이지, 칭 방 워 팡 빙다이 바오원 바오좡" }
+      ];
+      document.getElementById("phrase-list").innerHTML = list.map(p => `
+        <div class="clean-card" onclick="showBigModal('${p.zh}', '${p.ko}\\n(${p.py})', '상대방에게 보여주세요')">
+          <div class="clean-card-title"><span>${p.ko}</span><span style="font-size:0.75rem; color:var(--blue);">크게 보기 ↗</span></div>
+          <div class="clean-card-sub" style="color:var(--ink); font-weight:700;">${p.zh}</div>
+        </div>
+      `).join("");
+    }
+
+    function showBigModal(zh, ko, hint) {
+      document.getElementById("modal-hint").innerText = hint;
+      document.getElementById("modal-zh").innerText = zh;
+      document.getElementById("modal-ko").innerText = ko;
+      document.getElementById("speak-modal").classList.add("active");
+    }
+
+    function closeSpeakModal() {
+      document.getElementById("speak-modal").classList.remove("active");
+    }
+
+    function toggleChk(id) {
+      const k = `marajaro_c_${id}`;
+      const next = localStorage.getItem(k) === "1" ? "0" : "1";
+      localStorage.setItem(k, next);
+      document.getElementById(`chk-icon-${id}`).innerText = next === "1" ? "✅" : "⬜";
+    }
+
+    function loadChks() {
+      for (let i = 1; i <= 3; i++) {
+        if (localStorage.getItem(`marajaro_c_${i}`) === "1") {
+          document.getElementById(`chk-icon-${i}`).innerText = "✅";
+        }
+      }
+    }
+
+    const initChip = Array.from(document.querySelectorAll(".dose-chip")).find(c => c.innerText.startsWith(dose + "mg"));
+    setDose(dose, initChip);
+    loadChks();
+  </script>
+
+  <!-- PWA: 서비스 워커 등록 (홈 화면에 추가하면 앱처럼 열림) -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        try {
+          const reg = navigator.serviceWorker.register("./sw.js");
+          if (reg && reg.catch) reg.catch(() => {});
+        } catch (e) { /* 앱 내부 화면 등 등록이 막힌 환경에서는 무시 */ }
+      });
+    }
+  </script>
+</body>
+</html>
