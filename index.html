@@ -1385,14 +1385,12 @@
 
   <!-- 쿠팡 다이나믹 배너가 (광고 차단·미니앱 샌드박스 등으로) 그려지지 않으면 빈 박스가 남지 않게 숨김 -->
   <script>
-    window.addEventListener("load", () => {
-      setTimeout(() => {
-        const inner = document.getElementById("ad-banner-inner");
-        const frame = document.getElementById("ad-banner-frame");
-        if (!inner || !frame) return;
-        if (!inner.querySelector("iframe, ins, img, a, div, table")) frame.style.display = "none";
-      }, 2500);
-    });
+    setTimeout(function () {
+      const inner = document.getElementById("ad-banner-inner");
+      const frame = document.getElementById("ad-banner-frame");
+      if (!inner || !frame) return;
+      if (!inner.querySelector("iframe, ins, img, a, div, table")) frame.style.display = "none";
+    }, 2800);
   </script>
 
   <!-- PWA: 서비스 워커 등록 (홈 화면에 추가하면 앱처럼 열림) -->
