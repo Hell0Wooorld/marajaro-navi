@@ -616,6 +616,18 @@
       white-space: nowrap;
       box-shadow: 2px 2px 0 var(--ink);
     }
+    .gps-dest-pin::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      margin-left: -7px;
+      bottom: -14px;
+      width: 10px;
+      height: 10px;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+    }
     .gps-me-dot {
       position: relative;
       width: 16px;
@@ -1668,7 +1680,7 @@
       if (gpsLine) gpsLine.setLatLngs([[h.lat, h.lng], [lat, lng]]);
       else gpsLine = L.polyline([[h.lat, h.lng], [lat, lng]], {
         color: "#18181B", weight: 3, opacity: 0.85,
-        dashArray: "2 9", lineCap: "round", interactive: false
+        dashArray: "6 8", lineCap: "round", interactive: false
       }).addTo(gpsMap);
 
       if (gpsFollow) {
