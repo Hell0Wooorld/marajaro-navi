@@ -15,6 +15,26 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="마라자로내비">
+
+  <!-- 실시간 지도: Leaflet (CDN). 막히는 환경(피클 미니앱 샌드박스·오프라인)에서는 아래 스크립트가 실패하고 나침반 UI로 대체됩니다. -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script>
+    window.__leafletState = { ready: false, failed: false };
+    window.__leafletOk = function () {
+      window.__leafletState.ready = (typeof L !== "undefined");
+      if (window.__leafletState.ready && typeof window.onLeafletReady === "function") {
+        try { window.onLeafletReady(); } catch (e) {}
+      }
+    };
+    window.__leafletErr = function () {
+      window.__leafletState.failed = true;
+      if (typeof window.onLeafletFailed === "function") {
+        try { window.onLeafletFailed(); } catch (e) {}
+      }
+    };
+  </script>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onload="window.__leafletOk()" onerror="window.__leafletErr()"></script>
+
   <style>
     :root {
       --bg: #FAF7F0;
@@ -476,6 +496,149 @@
       background: #F4F4F5;
     }
     .btn-pill.primary { background: var(--ink); color: #fff; }
+
+    /* ===== 실시간 GPS 지도 (네오 브루탈리즘 프레임) ===== */
+    .gps-city-tabs { display: flex; gap: 8px; margin-bottom: 8px; }
+    .gps-map-wrap {
+      position: relative;
+      height: 262px;
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #F4F4F5;
+      margin-bottom: 10px;
+      box-shadow: 4px 4px 0 rgba(24, 24, 27, 0.14);
+    }
+    #gps-map { position: absolute; inset: 0; z-index: 0; background: #EFEFEA; }
+    .gps-recenter {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      z-index: 500;
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+    }
+    .gps-recenter:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
+    .gps-map-legend {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      z-index: 500;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 3px 8px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .gps-radar {
+      position: relative;
+      height: 170px;
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      background: #FAF7F0;
+      overflow: hidden;
+      margin-bottom: 10px;
+      box-shadow: 4px 4px 0 rgba(24, 24, 27, 0.14);
+    }
+    .gps-radar-rings { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .gps-radar-rings span { position: absolute; border: 2px solid rgba(24, 24, 27, 0.10); border-radius: 50%; }
+    .gps-radar-rings span:nth-child(1) { width: 84px; height: 84px; }
+    .gps-radar-rings span:nth-child(2) { width: 148px; height: 148px; }
+    .gps-radar-rings span:nth-child(3) { width: 212px; height: 212px; }
+    .gps-radar-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px rgba(24, 24, 27, 0.15);
+      position: relative;
+      z-index: 1;
+    }
+    .gps-map-note {
+      background: #FFF4F0;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .gps-readout {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #FAF7F0;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+    }
+    #gps-arrow { font-size: 1.9rem; line-height: 1; display: inline-block; transition: transform 0.3s; }
+    #gps-dist { font-size: 1.02rem; font-weight: 900; }
+    #gps-coords { font-size: 0.7rem; color: var(--ink-muted); font-weight: 600; margin-top: 2px; }
+    .gps-bearing {
+      margin-left: auto;
+      font-size: 0.7rem;
+      font-weight: 900;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 9px;
+      white-space: nowrap;
+    }
+    .gps-dest-icon { background: transparent; border: none; }
+    .gps-dest-pin {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform: translate(-50%, calc(-100% - 10px));
+      max-width: 210px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 3px 8px;
+      font-size: 0.7rem;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .gps-me-dot {
+      position: relative;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.45);
+    }
+    .gps-me-dot::after {
+      content: "";
+      position: absolute;
+      inset: -9px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.35);
+      animation: gpsPulse 1.8s ease-out infinite;
+    }
+    @keyframes gpsPulse {
+      0% { transform: scale(0.55); opacity: 0.85; }
+      80% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+    .leaflet-container { font-family: inherit; background: #EFEFEA; }
 
     /* Fullscreen Speak Modal */
     .speak-modal {
@@ -1282,57 +1445,313 @@
       document.getElementById("sheet-overlay").classList.add("active");
     }
 
+    /* ===== 실시간 GPS 지도 (Leaflet + OpenStreetMap/CartoDB) ===== */
+    let gpsMap = null, gpsMeMarker = null, gpsMeCircle = null, gpsLine = null, gpsDestMarker = null;
+    let gpsFollow = true, gpsLastFix = null, gpsTileLoaded = false, gpsTileErrors = 0, gpsTileIdx = 0;
+
+    const GPS_TILE_SETS = [
+      {
+        url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+        opts: { subdomains: "abcd" },
+        attr: "&copy; OpenStreetMap &copy; CARTO"
+      },
+      {
+        url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        opts: {},
+        attr: "&copy; OpenStreetMap"
+      }
+    ];
+
+    function gpsDest() { return CITIES[activeCity].hospitals[activeHosp]; }
+
+    function gpsMapUrl(h) {
+      return `https://uri.amap.com/navigation?to=${h.lng},${h.lat},${encodeURIComponent(h.name)}&mode=walk&coordinate=gaode`;
+    }
+
     function openGpsSheet() {
-      const h = CITIES[activeCity].hospitals[activeHosp];
+      renderGpsSheet();
+      document.getElementById("sheet-overlay").classList.add("active");
+      initGpsMap();
+      setTimeout(() => { try { if (gpsMap) gpsMap.invalidateSize(); } catch (e) {} }, 140);
+      setTimeout(() => { try { if (gpsMap) gpsMap.invalidateSize(); } catch (e) {} }, 500);
+      startGPS();
+    }
+
+    function renderGpsSheet() {
+      const city = CITIES[activeCity];
+      const h = city.hospitals[activeHosp];
       document.getElementById("sheet-content").innerHTML = `
         <div class="sheet-head">
           <div>
-            <div style="font-size:1.2rem; font-weight:900;">📡 실시간 GPS 추적</div>
-            <div style="font-size:0.8rem; color:var(--ink-muted);">목표: ${CITIES[activeCity].name} ${h.name}</div>
+            <div style="font-size:1.2rem; font-weight:900;">📡 실시간 GPS 지도</div>
+            <div style="font-size:0.8rem; color:var(--ink-muted);">목표: <span id="gps-target-name">${city.name} ${h.name}</span></div>
           </div>
           <button class="sheet-close" onclick="closeSheet()">✕</button>
         </div>
-        <div style="background:#FAF7F0; border-radius:18px; padding:20px; text-align:center; margin-bottom:14px;">
-          <div id="gps-arrow" style="font-size:2.4rem; margin-bottom:6px; transition:transform 0.3s;">⬆️</div>
-          <div id="gps-dist" style="font-size:1.25rem; font-weight:900;">위치 대기 중</div>
-          <div id="gps-coords" style="font-size:0.75rem; color:var(--ink-muted); margin-top:4px;">아래 버튼을 눌러 GPS를 켜세요</div>
+        <div class="gps-city-tabs">
+          ${Object.keys(CITIES).map(k => `<div class="hosp-pill ${k === activeCity ? 'active' : ''}" data-gps-city="${k}" onclick="setGpsCity('${k}')">${CITIES[k].name}</div>`).join("")}
         </div>
-        <button class="btn-pill primary" style="width:100%;" onclick="startGPS()">📍 내 걸음 실시간 추적 켜기</button>
+        <div class="hosp-tabs" id="gps-hosp-tabs">${gpsHospTabsHtml()}</div>
+        <div class="gps-map-wrap" id="gps-map-wrap">
+          <div id="gps-map"></div>
+          <div class="gps-map-legend">점선 = 직선거리</div>
+          <button class="gps-recenter" onclick="recenterGPS()">🎯 내 위치로</button>
+        </div>
+        <div class="gps-radar" id="gps-radar" style="display:none;">
+          <div class="gps-radar-rings"><span></span><span></span><span></span><div class="gps-radar-dot"></div></div>
+        </div>
+        <div class="gps-map-note" id="gps-map-note" style="display:none;"></div>
+        <div class="gps-readout">
+          <div id="gps-arrow">⬆️</div>
+          <div>
+            <div id="gps-dist">위치 대기 중</div>
+            <div id="gps-coords">목표까지 거리·방향이 여기에 표시됩니다</div>
+          </div>
+          <div class="gps-bearing" id="gps-bearing">—</div>
+        </div>
+        <button class="btn-pill primary" id="gps-start-btn" style="width:100%; margin-bottom:10px;" onclick="startGPS()">📍 내 걸음 실시간 추적 켜기</button>
+        <div class="sheet-btns">
+          <a class="btn-pill" id="gps-amap-link" href="${gpsMapUrl(h)}" target="_blank">🗺️ 가오덕 길찾기</a>
+          <button class="btn-pill" onclick="closeSheet(); openCitySheet('${activeCity}', ${activeHosp});">🏥 병원 정보</button>
+        </div>
       `;
-      document.getElementById("sheet-overlay").classList.add("active");
     }
 
+    function gpsHospTabsHtml() {
+      return CITIES[activeCity].hospitals.map((item, i) =>
+        `<div class="hosp-pill ${i === activeHosp ? 'active' : ''}" onclick="setGpsHosp(${i})">${item.name}</div>`
+      ).join("");
+    }
+
+    function setGpsCity(key) {
+      if (!CITIES[key]) return;
+      activeCity = key;
+      activeHosp = 0;
+      document.querySelectorAll("[data-gps-city]").forEach(el => el.classList.toggle("active", el.dataset.gpsCity === key));
+      const tabs = document.getElementById("gps-hosp-tabs");
+      if (tabs) tabs.innerHTML = gpsHospTabsHtml();
+      applyGpsTarget();
+    }
+
+    function setGpsHosp(i) {
+      activeHosp = i;
+      const tabs = document.getElementById("gps-hosp-tabs");
+      if (tabs) tabs.innerHTML = gpsHospTabsHtml();
+      applyGpsTarget();
+    }
+
+    function applyGpsTarget() {
+      const h = gpsDest();
+      const nm = document.getElementById("gps-target-name");
+      if (nm) nm.innerText = `${CITIES[activeCity].name} ${h.name}`;
+      const link = document.getElementById("gps-amap-link");
+      if (link) link.setAttribute("href", gpsMapUrl(h));
+      if (gpsMap) {
+        if (gpsLine) { try { gpsMap.removeLayer(gpsLine); } catch (e) {} gpsLine = null; }
+        setGpsDestMarker();
+      }
+      if (gpsLastFix) updateGpsPosition(gpsLastFix.lat, gpsLastFix.lng, gpsLastFix.acc, true);
+      else if (gpsMap) gpsMap.setView([h.lat, h.lng], Math.max(gpsMap.getZoom(), 12));
+    }
+
+    function initGpsMap() {
+      const el = document.getElementById("gps-map");
+      if (!el) return;
+      if (gpsMap) { try { gpsMap.invalidateSize(); } catch (e) {} return; }
+      if (typeof L === "undefined") { gpsFallback("지도를 불러오지 못했어요"); return; }
+      const h = gpsDest();
+      try {
+        gpsMap = L.map(el, { zoomControl: false, minZoom: 3, maxZoom: 19, attributionControl: true })
+          .setView([h.lat, h.lng], 13);
+        gpsMap.on("dragstart", () => { gpsFollow = false; });
+        setGpsDestMarker();
+        gpsTileIdx = 0;
+        attachGpsTiles();
+      } catch (e) {
+        gpsMap = null;
+        gpsFallback("지도를 불러오지 못했어요");
+      }
+    }
+
+    /* 타일은 카토DB → OSM 순서로 시도하고, 둘 다 막히면 나침반 UI로 대체합니다. */
+    function attachGpsTiles() {
+      if (!gpsMap) return;
+      const set = GPS_TILE_SETS[gpsTileIdx];
+      if (!set) { gpsFallback("지도 타일을 불러오지 못했어요"); return; }
+      const myIdx = gpsTileIdx;
+      gpsTileLoaded = false;
+      gpsTileErrors = 0;
+      let layer;
+      try {
+        layer = L.tileLayer(set.url, Object.assign({ maxZoom: 19, attribution: set.attr }, set.opts));
+      } catch (e) { gpsFallback("지도 타일을 불러오지 못했어요"); return; }
+      const nextSet = () => {
+        if (myIdx !== gpsTileIdx || !gpsMap) return;
+        try { gpsMap.removeLayer(layer); } catch (e) {}
+        gpsTileIdx++;
+        attachGpsTiles();
+      };
+      layer.on("tileload", () => { if (myIdx === gpsTileIdx) gpsTileLoaded = true; });
+      layer.on("tileerror", () => {
+        if (myIdx !== gpsTileIdx || !gpsMap) return;
+        gpsTileErrors++;
+        if (!gpsTileLoaded && gpsTileErrors >= 3) nextSet();
+      });
+      layer.addTo(gpsMap);
+      setTimeout(() => { if (myIdx === gpsTileIdx && !gpsTileLoaded && gpsTileErrors >= 1) nextSet(); }, 7000);
+    }
+
+    function setGpsDestMarker() {
+      if (!gpsMap) return;
+      const h = gpsDest();
+      if (gpsDestMarker) { try { gpsMap.removeLayer(gpsDestMarker); } catch (e) {} gpsDestMarker = null; }
+      gpsDestMarker = L.marker([h.lat, h.lng], {
+        keyboard: false,
+        icon: L.divIcon({
+          className: "gps-dest-icon",
+          html: `<div class="gps-dest-pin">🏥 ${h.name}</div>`,
+          iconSize: [0, 0],
+          iconAnchor: [0, 0]
+        })
+      }).addTo(gpsMap);
+    }
+
+    function ensureMeMarker(lat, lng, acc) {
+      if (!gpsMap) return;
+      if (!gpsMeMarker) {
+        gpsMeMarker = L.marker([lat, lng], {
+          interactive: false,
+          zIndexOffset: 1000,
+          icon: L.divIcon({ className: "", html: `<div class="gps-me-dot"></div>`, iconSize: [16, 16], iconAnchor: [8, 8] })
+        }).addTo(gpsMap);
+        gpsMeCircle = L.circle([lat, lng], {
+          radius: Math.max(acc || 0, 8),
+          color: "#3B82F6", weight: 1, opacity: 0.5,
+          fillColor: "#3B82F6", fillOpacity: 0.12, interactive: false
+        }).addTo(gpsMap);
+      } else {
+        gpsMeMarker.setLatLng([lat, lng]);
+        if (gpsMeCircle) {
+          gpsMeCircle.setLatLng([lat, lng]);
+          gpsMeCircle.setRadius(Math.max(acc || 0, 8));
+        }
+      }
+    }
+
+    function gpsDirName(brng) {
+      return ["북", "북동", "동", "남동", "남", "남서", "서", "북서"][Math.round(brng / 45) % 8];
+    }
+
+    function updateGpsPosition(lat, lng, acc, refit) {
+      const h = gpsDest();
+      gpsLastFix = { lat, lng, acc };
+
+      const R = 6371000, φ1 = lat * Math.PI / 180, φ2 = h.lat * Math.PI / 180;
+      const Δφ = (h.lat - lat) * Math.PI / 180, Δλ = (h.lng - lng) * Math.PI / 180;
+      const a = Math.sin(Δφ / 2) ** 2 + Math.cos(φ1) * Math.cos(φ2) * Math.sin(Δλ / 2) ** 2;
+      const d = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      const y = Math.sin(Δλ) * Math.cos(φ2);
+      const x = Math.cos(φ1) * Math.sin(φ2) - Math.sin(φ1) * Math.cos(φ2) * Math.cos(Δλ);
+      const brng = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+
+      const distEl = document.getElementById("gps-dist");
+      if (distEl) distEl.innerText = d >= 1000 ? `${(d / 1000).toFixed(d >= 10000 ? 0 : 1)} km 남음` : `${Math.round(d)} m 남음`;
+      const coordEl = document.getElementById("gps-coords");
+      if (coordEl) coordEl.innerText = `현재 ${lat.toFixed(4)}, ${lng.toFixed(4)} · 오차 ±${Math.round(acc || 0)}m`;
+      const arrow = document.getElementById("gps-arrow");
+      if (arrow) arrow.style.transform = `rotate(${brng}deg)`;
+      const bearingEl = document.getElementById("gps-bearing");
+      if (bearingEl) bearingEl.innerText = `${gpsDirName(brng)} ${Math.round(brng)}°`;
+
+      if (!gpsMap) return;
+      ensureMeMarker(lat, lng, acc);
+      if (gpsLine) gpsLine.setLatLngs([[h.lat, h.lng], [lat, lng]]);
+      else gpsLine = L.polyline([[h.lat, h.lng], [lat, lng]], {
+        color: "#18181B", weight: 3, opacity: 0.85,
+        dashArray: "2 9", lineCap: "round", interactive: false
+      }).addTo(gpsMap);
+
+      if (gpsFollow) {
+        try {
+          if (d > 2000) {
+            gpsMap.fitBounds(L.latLngBounds([[lat, lng], [h.lat, h.lng]]), { padding: [34, 34], maxZoom: 14, animate: !!refit });
+          } else {
+            gpsMap.setView([lat, lng], 16, { animate: true });
+          }
+        } catch (e) {}
+      }
+    }
+
+    function recenterGPS() {
+      gpsFollow = true;
+      if (gpsLastFix) updateGpsPosition(gpsLastFix.lat, gpsLastFix.lng, gpsLastFix.acc, true);
+      else if (gpsMap) {
+        const h = gpsDest();
+        gpsMap.setView([h.lat, h.lng], 13);
+      }
+    }
+
+    function gpsFallback(msg) {
+      const wrap = document.getElementById("gps-map-wrap");
+      const radar = document.getElementById("gps-radar");
+      const note = document.getElementById("gps-map-note");
+      if (wrap) wrap.style.display = "none";
+      if (radar) radar.style.display = "block";
+      if (note) {
+        note.style.display = "block";
+        note.innerText = `${msg} · 나침반 모드로 거리와 방향을 안내할게요`;
+      }
+      try { if (gpsMap) gpsMap.remove(); } catch (e) {}
+      gpsMap = null; gpsMeMarker = null; gpsMeCircle = null; gpsLine = null; gpsDestMarker = null;
+    }
+
+    window.onLeafletReady = function () {
+      const el = document.getElementById("gps-map");
+      if (!el) return;
+      const wrap = document.getElementById("gps-map-wrap");
+      if (wrap) wrap.style.display = "";
+      const radar = document.getElementById("gps-radar");
+      if (radar) radar.style.display = "none";
+      const note = document.getElementById("gps-map-note");
+      if (note) { note.style.display = "none"; note.innerText = ""; }
+      if (!gpsMap) initGpsMap();
+      if (gpsMap && gpsLastFix) updateGpsPosition(gpsLastFix.lat, gpsLastFix.lng, gpsLastFix.acc, true);
+    };
+
+    window.onLeafletFailed = function () {
+      if (document.getElementById("gps-map")) gpsFallback("지도를 불러오지 못했어요");
+    };
+
     function startGPS() {
+      const btn = document.getElementById("gps-start-btn");
+      const distEl = document.getElementById("gps-dist");
       if (!navigator.geolocation) {
-        document.getElementById("gps-dist").innerText = "GPS 미지원 기기";
+        if (distEl) distEl.innerText = "GPS 미지원 기기";
         return;
       }
-      if (watchId !== null) navigator.geolocation.clearWatch(watchId);
-      document.getElementById("gps-dist").innerText = "위치 찾는 중...";
+      if (watchId !== null) {
+        try { navigator.geolocation.clearWatch(watchId); } catch (e) {}
+        watchId = null;
+      }
+      if (distEl) distEl.innerText = "위치 찾는 중...";
+      if (btn) btn.innerText = "📍 현재 위치 추적 중";
       watchId = navigator.geolocation.watchPosition((pos) => {
-        const h = CITIES[activeCity].hospitals[activeHosp];
-        const lat1 = pos.coords.latitude, lng1 = pos.coords.longitude;
-        const R = 6371e3, φ1 = lat1*Math.PI/180, φ2 = h.lat*Math.PI/180;
-        const Δφ = (h.lat-lat1)*Math.PI/180, Δλ = (h.lng-lng1)*Math.PI/180;
-        const a = Math.sin(Δφ/2)**2 + Math.cos(φ1)*Math.cos(φ2)*Math.sin(Δλ/2)**2;
-        const d = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-        const y = Math.sin(Δλ)*Math.cos(φ2);
-        const x = Math.cos(φ1)*Math.sin(φ2) - Math.sin(φ1)*Math.cos(φ2)*Math.cos(Δλ);
-        const brng = (Math.atan2(y, x)*180/Math.PI + 360) % 360;
-        const arrow = document.getElementById("gps-arrow");
-        if (arrow) arrow.style.transform = `rotate(${brng}deg)`;
-        const distEl = document.getElementById("gps-dist");
-        if (distEl) distEl.innerText = d >= 1000 ? `${(d/1000).toFixed(1)} km 남음` : `${Math.round(d)} m 남음`;
-        const coordEl = document.getElementById("gps-coords");
-        if (coordEl) coordEl.innerText = `현재: ${lat1.toFixed(4)}, ${lng1.toFixed(4)}`;
-      }, () => {
-        const distEl = document.getElementById("gps-dist");
-        if (distEl) distEl.innerText = "위치 권한을 허용해 주세요";
-      }, { enableHighAccuracy: true });
+        updateGpsPosition(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy, false);
+      }, (err) => {
+        const d = document.getElementById("gps-dist");
+        if (d) d.innerText = (err && err.code === 1) ? "위치 권한을 허용해 주세요" : "위치를 받지 못했어요 (실외에서 다시 시도)";
+      }, { enableHighAccuracy: true, maximumAge: 1000, timeout: 20000 });
     }
 
     function closeSheet() {
       document.getElementById("sheet-overlay").classList.remove("active");
+      if (watchId !== null) {
+        try { navigator.geolocation.clearWatch(watchId); } catch (e) {}
+        watchId = null;
+      }
+      try { if (gpsMap) gpsMap.remove(); } catch (e) {}
+      gpsMap = null; gpsMeMarker = null; gpsMeCircle = null; gpsLine = null; gpsDestMarker = null;
+      gpsLastFix = null; gpsFollow = true;
     }
 
     function renderPhrases() {
