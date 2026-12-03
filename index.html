@@ -1024,6 +1024,276 @@
       width: 320px;
       margin: 0 auto;
     }
+
+    /* ===== 🏥 병원 / 📦 비대면 코스 전환 탭 (네오 브루탈리즘 세그먼트) ===== */
+    .course-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: 3px 3px 0 var(--ink);
+      margin-bottom: 18px;
+    }
+    .course-seg {
+      font-family: inherit;
+      border: none;
+      background: transparent;
+      padding: 11px 6px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      cursor: pointer;
+      line-height: 1.3;
+      transition: background 0.12s;
+    }
+    .course-seg + .course-seg { border-left: 2px solid var(--ink); }
+    .course-seg small {
+      display: block;
+      font-size: 0.63rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      letter-spacing: 0;
+    }
+    .course-seg.active { background: var(--ink); color: #fff; }
+    .course-seg.active small { color: #D4D4D8; }
+
+    /* ===== 비대면(앱 문진) 코스 ===== */
+    .remote-summary {
+      background: #F2FFC2;
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      padding: 15px 16px;
+      margin-bottom: 18px;
+      box-shadow: 4px 4px 0 rgba(24, 24, 27, 0.14);
+    }
+    .remote-summary-title {
+      font-size: 1.02rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .remote-summary-sub {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: #3F3F46;
+      line-height: 1.5;
+      margin-top: 4px;
+    }
+    .remote-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .remote-chips span {
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+    .flow-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      box-shadow: 3px 3px 0 rgba(24, 24, 27, 0.12);
+    }
+    .flow-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .flow-body { flex: 1; min-width: 0; }
+    .flow-body strong {
+      display: block;
+      font-size: 0.93rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .flow-body p {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: #3F3F46;
+      line-height: 1.55;
+      margin-top: 3px;
+    }
+    .flow-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .flow-tag {
+      font-size: 0.65rem;
+      font-weight: 800;
+      background: #FAF7F0;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px 7px;
+    }
+    .remote-city {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      padding: 14px 15px;
+      margin-bottom: 12px;
+      box-shadow: 3px 3px 0 rgba(24, 24, 27, 0.12);
+    }
+    .remote-city-head { display: flex; align-items: center; gap: 9px; }
+    .remote-city-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.28rem;
+      flex-shrink: 0;
+    }
+    .remote-city-ico.yt { background: #BAE6FD; }
+    .remote-city-ico.dl { background: #FFE885; }
+    .remote-city-ico.sh { background: #FECDD3; }
+    .remote-city-name { font-size: 1rem; font-weight: 900; letter-spacing: -0.02em; }
+    .remote-city-tag { font-size: 0.66rem; font-weight: 700; color: var(--ink-muted); margin-top: 1px; }
+    .remote-city ul { list-style: none; margin-top: 10px; }
+    .remote-city li {
+      position: relative;
+      padding-left: 13px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: #3F3F46;
+      line-height: 1.55;
+    }
+    .remote-city li::before {
+      content: "·";
+      position: absolute;
+      left: 3px;
+      font-weight: 900;
+    }
+    .remote-caution {
+      background: #FFF4F0;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-top: 11px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: #3F3F46;
+      line-height: 1.55;
+    }
+    .remote-caution strong { color: var(--ink); }
+    .wechat-box {
+      margin-top: 11px;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      background: #FAF7F0;
+      padding: 10px 12px;
+    }
+    .wechat-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+    .wechat-box-head > span:first-child { font-size: 0.76rem; font-weight: 900; }
+    .wechat-box-tools { display: flex; gap: 6px; flex-shrink: 0; }
+    .wechat-box-zh {
+      background: #fff;
+      border: 1.5px solid #E4E4E7;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.55;
+      white-space: pre-line;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+    .wechat-box-ko {
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-top: 6px;
+      white-space: pre-line;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+    .wechat-box-hint {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #71717A;
+      margin-top: 5px;
+    }
+    .copy-msg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 9px;
+      padding: 8px 13px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: #D4FF33;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .copy-msg-btn.sm { margin-top: 0; padding: 5px 10px; font-size: 0.7rem; }
+    .copy-msg-btn.ghost { background: #fff; }
+    .copy-msg-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+    .copy-msg-btn.copied { background: var(--ink); color: #fff; }
+    .remote-more {
+      margin-top: 9px;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: var(--blue);
+      cursor: pointer;
+    }
+    .remote-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 12px 13px;
+      margin-bottom: 9px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 rgba(24, 24, 27, 0.1);
+      transition: background 0.12s;
+    }
+    .remote-check.done { background: #F2FFC2; }
+    .remote-check-box { font-size: 1.02rem; line-height: 1.35; }
+    .remote-check-body strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+    .remote-check-body span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #52525B;
+      line-height: 1.45;
+      margin-top: 2px;
+    }
   </style>
 </head>
 <body>
@@ -1045,7 +1315,7 @@
       <div class="hero-card">
         <div class="hero-text">
           <h2>당일치기 원정, 가볍게 출발! ✈️</h2>
-          <p>용량만 고르고 아래 지역 폴더를 누르면<br>병원·가까운 약국·길찾기가 바로 열려요.</p>
+          <p id="hero-sub">용량만 고르고 아래 지역 폴더를 누르면<br>병원·가까운 약국·길찾기가 바로 열려요.</p>
         </div>
         <img src="travelers.png" alt="여행 캐릭터" class="hero-img">
       </div>
@@ -1057,6 +1327,13 @@
         <div class="dose-chip" onclick="setDose('10', this)">10mg<span>약 18.8만</span></div>
       </div>
 
+      <!-- 🏥 병원 처방 / 📦 비대면(앱 문진) 코스 전환 -->
+      <div class="course-switch" role="tablist" aria-label="코스 선택">
+        <button class="course-seg active" id="seg-hospital" type="button" role="tab" aria-selected="true" onclick="setCourse('hospital')">🏥 병원 처방<small>대면 진료 · 약국 수령</small></button>
+        <button class="course-seg" id="seg-remote" type="button" role="tab" aria-selected="false" onclick="setCourse('remote')">📦 비대면(앱 문진)<small>앱 처방 · 호텔 택배</small></button>
+      </div>
+
+      <div id="course-hospital">
       <div class="section-label"><span>어디로 가실래요? (지역별 길찾기)</span></div>
       <div class="folder-grid">
         <div class="folder-card yellow" onclick="openCitySheet('qingdao')">
@@ -1102,6 +1379,146 @@
             <div class="folder-sub">걸으면서 목적지 거리·방향 확인</div>
           </div>
         </div>
+      </div>
+      </div>
+
+      <!-- ===== 📦 비대면(앱 문진) 코스 ===== -->
+      <div id="course-remote" style="display:none;">
+        <div class="remote-summary">
+          <div class="remote-summary-title">📦 앱 문진 → 호텔 택배 3단계</div>
+          <div class="remote-summary-sub">병원에 가지 않고 징동(京东)·타오바오(淘宝) 앱에서 처방받아 호텔로 받는 코스예요. 입국 3~4일 전에 주문해야 도착이 맞아요.</div>
+          <div class="remote-chips">
+            <span>여권 실명인증 필수</span>
+            <span>입국 3~4일 전 주문</span>
+            <span>한국은 택배 반입 불가</span>
+          </div>
+        </div>
+
+        <div class="section-label"><span>3단계 가이드</span><span style="font-size:0.7rem; background:#E4E4E7; padding:2px 7px; border-radius:999px;">순서대로</span></div>
+
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div class="flow-body">
+            <strong>앱 설치 · 여권 실명인증</strong>
+            <p>징동(京东) 또는 타오바오(淘宝) 앱을 깔고, 알리페이와 같은 여권 이름으로 앱 실명인증을 먼저 끝내세요. 의약품은 실명인증이 없으면 주문이 막혀요.</p>
+            <div class="flow-tags"><span class="flow-tag">여권 영문 이름</span><span class="flow-tag">알리페이 연동</span></div>
+          </div>
+        </div>
+
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div class="flow-body">
+            <strong>온라인 문진 · 처방</strong>
+            <p>앱 안의 온라인 문진(인터넷 병원)에서 용량과 복용 이력을 답하면 전자처방전이 발급돼요. 2.5~10mg 중 고르고 알리페이로 결제합니다.</p>
+            <div class="flow-tags"><span class="flow-tag">2.5~10mg</span><span class="flow-tag">전자처방전</span></div>
+          </div>
+        </div>
+
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <div class="flow-body">
+            <strong>호텔 프런트 택배 수령</strong>
+            <p>받는 사람을 여권 영문 이름으로, 주소를 호텔로 넣고 주문하세요. 도착하면 프런트에 약 택배를 물어보고, 받자마자 용량 표기·개수·정품 QR을 확인한 뒤 보냉백에 넣어 기내로 가져옵니다.</p>
+            <div class="flow-tags"><span class="flow-tag">입국 3~4일 전</span><span class="flow-tag">기내 휴대</span></div>
+          </div>
+        </div>
+
+        <div class="section-label" style="margin-top:18px;"><span>도시별 특징 · 주의사항</span></div>
+
+        <div class="remote-city">
+          <div class="remote-city-head">
+            <div class="remote-city-ico yt">🍎</div>
+            <div>
+              <div class="remote-city-name">옌타이</div>
+              <div class="remote-city-tag">인천 1시간 10분 · 최단 비행</div>
+            </div>
+          </div>
+          <ul>
+            <li>위황딩 병원 인근 약국·호텔 프런트 둘 다 후기가 있는 도시예요.</li>
+            <li>5성 호텔 8만원대가 많아 1박 이상이면 택배 받기 편해요.</li>
+          </ul>
+          <div class="remote-caution">
+            <strong>⚠️ 12월 주의</strong> — 12/1~2부터 후기가 몰린 일부 호텔이 의약품 택배 수령을 거절하기 시작했어요. 예약 전에 위챗으로 먼저 물어보세요.
+          </div>
+          <div class="wechat-box">
+            <div class="wechat-box-head">
+              <span>💬 예약 전 위챗 문의 문구</span>
+              <span class="wechat-box-tools">
+                <button class="copy-msg-btn sm" type="button" onclick="copyWechatAsk(this)">복사</button>
+                <button class="copy-msg-btn sm ghost" type="button" onclick="showWechatBig()">크게</button>
+              </span>
+            </div>
+            <div class="wechat-box-zh" id="wechat-zh">您好，我预订了〇月〇日的房间。
+我在京东（淘宝）上买了需要冷藏的处方药，可以寄到贵酒店前台代收，并帮我放冰箱冷藏保管吗？谢谢！</div>
+            <div class="wechat-box-ko" id="wechat-ko">안녕하세요, ○월 ○일 숙박 예약자입니다.
+징동(타오바오)에서 냉장 보관이 필요한 처방약을 주문했는데, 호텔 프런트로 택배 수령 후 냉장고에 보관해 주실 수 있을까요? 감사합니다!</div>
+            <div class="wechat-box-hint">〇 자리에 체크인 날짜를 넣어 보내면 돼요.</div>
+          </div>
+        </div>
+
+        <div class="remote-city">
+          <div class="remote-city-head">
+            <div class="remote-city-ico dl">🌊</div>
+            <div>
+              <div class="remote-city-name">다롄</div>
+              <div class="remote-city-tag">인천 1시간 10분 · 12월 신규 급부상</div>
+            </div>
+          </div>
+          <ul>
+            <li>12월 낮 10℃라 이동 중 보관이 유리해요.</li>
+            <li>10mg 정가 936.7위안 · 다롄으로 보내는 약국은 1,030위안대 후기.</li>
+            <li>징동에서 싼 약국은 '중산구 품절'로 뜨는 경우가 있어요.</li>
+          </ul>
+          <div class="remote-caution">
+            <strong>⚠️ 12월 주의</strong> — 객실 냉장고가 없는 호텔이 있어요. 병원 대면 처방 후기는 아직 확인되지 않았습니다.
+          </div>
+          <button class="remote-more" type="button" onclick="openDalianSheet()">다롄 상세 보기 ➔</button>
+        </div>
+
+        <div class="remote-city">
+          <div class="remote-city-head">
+            <div class="remote-city-ico sh">🗼</div>
+            <div>
+              <div class="remote-city-name">상하이</div>
+              <div class="remote-city-tag">2시간 · 일정 여유 있을 때</div>
+            </div>
+          </div>
+          <ul>
+            <li>앱 주문 다음 날 도착 후기가 많아 가장 편한 도시예요.</li>
+            <li>공립병원은 처방 1건당 1펜 · 자후이 국제병원 진찰료 1,200위안.</li>
+          </ul>
+          <div class="remote-caution">
+            <strong>⚠️ 12월 주의</strong> — 당일치기로 가면 택배가 다음 날 도착해 못 받을 수 있어요. 1박 이상일 때 추천합니다.
+          </div>
+        </div>
+
+        <div class="section-label" style="margin-top:18px;"><span>약국 직접 수령 체크리스트</span></div>
+        <div class="clean-card" style="cursor:default; background:#FFF8E6; border:1.5px solid #FFE18C;">
+          <div class="clean-card-sub" style="color:#3F3F46; font-weight:700;">약국에서 직접 받는 코스는 확인된 후기가 아직 적어요. 아래 세 가지만 챙기면 대부분 해결됩니다.</div>
+        </div>
+        <div class="remote-check" id="rc-row-1" onclick="toggleRemoteChk(1, this)">
+          <span class="remote-check-box" id="rc-icon-1">⬜</span>
+          <div class="remote-check-body">
+            <strong>처방전 (전자처방전 화면)</strong>
+            <span>앱 문진으로 받은 전자처방전을 캡처해 두고, 약국 카운터에서 보여주세요.</span>
+          </div>
+        </div>
+        <div class="remote-check" id="rc-row-2" onclick="toggleRemoteChk(2, this)">
+          <span class="remote-check-box" id="rc-icon-2">⬜</span>
+          <div class="remote-check-body">
+            <strong>여권 원본</strong>
+            <span>처방전 이름과 여권 영문 이름이 같아야 해요. 임시 진료번호도 여권으로 만듭니다.</span>
+          </div>
+        </div>
+        <div class="remote-check" id="rc-row-3" onclick="toggleRemoteChk(3, this)">
+          <span class="remote-check-box" id="rc-icon-3">⬜</span>
+          <div class="remote-check-body">
+            <strong>냉장 포장 (아이스팩 · 보냉백)</strong>
+            <span>약국에서 바로 아이스팩 포장을 요청하고, 보냉백에 넣어 기내로 가져오세요.</span>
+          </div>
+        </div>
+
+        <div class="disclosure" style="padding:4px 2px 0;">앱 문진·처방 가능 여부와 가격은 현지 규정·재고에 따라 달라질 수 있어요. 결제 전에 앱에서 한 번 더 확인하세요.</div>
       </div>
 
       <!-- 추천 준비물 바로가기 (예전 광고 자리 → 준비 탭으로 이동) -->
@@ -1561,6 +1978,96 @@
       renderPhrases();
     }
 
+    /* ===== 🏥 병원 / 📦 비대면 코스 전환 ===== */
+    function setCourse(mode) {
+      const remote = mode === "remote";
+      const hospView = document.getElementById("course-hospital");
+      const remoteView = document.getElementById("course-remote");
+      if (hospView) hospView.style.display = remote ? "none" : "block";
+      if (remoteView) remoteView.style.display = remote ? "block" : "none";
+      const segH = document.getElementById("seg-hospital");
+      const segR = document.getElementById("seg-remote");
+      if (segH) { segH.classList.toggle("active", !remote); segH.setAttribute("aria-selected", remote ? "false" : "true"); }
+      if (segR) { segR.classList.toggle("active", remote); segR.setAttribute("aria-selected", remote ? "true" : "false"); }
+      const sub = document.getElementById("hero-sub");
+      if (sub) sub.innerHTML = remote
+        ? "앱으로 문진·처방 받고 호텔로 택배 받는 코스예요.<br>도시별 주의사항부터 확인하세요."
+        : "용량만 고르고 아래 지역 폴더를 누르면<br>병원·가까운 약국·길찾기가 바로 열려요.";
+    }
+
+    /* 약국 직접 수령 체크리스트 (준비 탭 체크와 키를 따로 씀) */
+    function toggleRemoteChk(id, el) {
+      const k = `marajaro_rc_${id}`;
+      const next = localStorage.getItem(k) === "1" ? "0" : "1";
+      localStorage.setItem(k, next);
+      if (el) el.classList.toggle("done", next === "1");
+      const box = document.getElementById(`rc-icon-${id}`);
+      if (box) box.innerText = next === "1" ? "✅" : "⬜";
+    }
+
+    function loadRemoteChks() {
+      for (let i = 1; i <= 3; i++) {
+        if (localStorage.getItem(`marajaro_rc_${i}`) === "1") {
+          const row = document.getElementById(`rc-row-${i}`);
+          const box = document.getElementById(`rc-icon-${i}`);
+          if (row) row.classList.add("done");
+          if (box) box.innerText = "✅";
+        }
+      }
+    }
+
+    /* 위챗 사전 문의 문구 (호텔에 의약품 택배 수령 가능 여부 확인) */
+    function wechatTexts() {
+      const zh = document.getElementById("wechat-zh");
+      const ko = document.getElementById("wechat-ko");
+      return {
+        zh: zh ? zh.innerText.trim() : "",
+        ko: ko ? ko.innerText.trim() : ""
+      };
+    }
+
+    function showWechatBig() {
+      const t = wechatTexts();
+      showBigModal(t.zh, t.ko, "위챗에 붙여넣을 문구 · 길게 눌러 복사");
+    }
+
+    function copyWechatAsk(btn) {
+      const text = wechatTexts().zh;
+      if (!text) return;
+      const done = () => {
+        if (!btn) return;
+        if (!btn.dataset.label) btn.dataset.label = btn.innerText;
+        btn.classList.add("copied");
+        btn.innerText = "복사됨 ✓";
+        setTimeout(() => {
+          btn.innerText = btn.dataset.label;
+          btn.classList.remove("copied");
+        }, 1800);
+      };
+      const fail = () => showWechatBig();
+      const legacy = () => {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-1000px";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          const okCopy = document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (okCopy) done(); else fail();
+        } catch (e) { fail(); }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(legacy);
+      } else {
+        legacy();
+      }
+    }
+
     function openCitySheet(cityKey, hospIdx = 0) {
       activeCity = cityKey;
       activeHosp = hospIdx;
@@ -1991,6 +2498,7 @@
     const initChip = Array.from(document.querySelectorAll(".dose-chip")).find(c => c.innerText.startsWith(dose + "mg"));
     setDose(dose, initChip);
     loadChks();
+    loadRemoteChks();
 
     /* ===== 📲 앱으로 다운 (PWA 설치) ===== */
     let deferredPrompt = null;
