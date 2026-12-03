@@ -1294,6 +1294,154 @@
       line-height: 1.45;
       margin-top: 2px;
     }
+
+    /* ===== 📱 타오바오·징동 주문 실전 가이드 (접었다 펴는 카드) ===== */
+    .buy-guide {
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: 3px 3px 0 rgba(24, 24, 27, 0.12);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .buy-guide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 13px 15px;
+      border: none;
+      background: #E4F6FF;
+      font-family: inherit;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+    }
+    .buy-guide-title { font-size: 0.95rem; font-weight: 900; letter-spacing: -0.02em; line-height: 1.35; }
+    .buy-guide-sub { font-size: 0.67rem; font-weight: 700; color: #52525B; margin-top: 2px; }
+    .buy-guide-caret {
+      flex-shrink: 0;
+      background: #fff;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.67rem;
+      font-weight: 900;
+    }
+    .buy-guide-body { display: none; padding: 0 14px 14px; }
+    .buy-guide.open .buy-guide-body { display: block; }
+    .bg-lead {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #3F3F46;
+      line-height: 1.5;
+      background: #FAF7F0;
+      border: 1.5px solid #E4E4E7;
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin-top: 11px;
+    }
+    .bg-step { padding-top: 12px; margin-top: 12px; border-top: 1.5px dashed #E4E4E7; }
+    .bg-step-first { border-top: none; }
+    .bg-step-head { display: flex; align-items: center; gap: 8px; }
+    .bg-num {
+      width: 23px;
+      height: 23px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .bg-step-name { font-size: 0.86rem; font-weight: 900; letter-spacing: -0.02em; }
+    .bg-step p {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #3F3F46;
+      line-height: 1.55;
+      margin-top: 6px;
+    }
+    .bg-step p b { color: var(--ink); font-weight: 900; }
+    .bg-list { list-style: none; margin-top: 6px; }
+    .bg-list li {
+      position: relative;
+      padding-left: 12px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #3F3F46;
+      line-height: 1.55;
+      margin-top: 2px;
+    }
+    .bg-list li::before { content: "·"; position: absolute; left: 3px; font-weight: 900; }
+    .bg-list li b { color: var(--ink); font-weight: 900; }
+    .bg-term {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #FAF7F0;
+      border: 1.5px solid #E4E4E7;
+      border-radius: 13px;
+      padding: 8px 10px;
+      margin-top: 7px;
+    }
+    .bg-term-main { flex: 1; min-width: 0; }
+    .bg-term-zh {
+      font-size: 1.06rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      line-height: 1.3;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+    .bg-term-zh.sm { font-size: 0.86rem; letter-spacing: 0; }
+    .bg-term-ko { font-size: 0.64rem; font-weight: 700; color: var(--ink-muted); margin-top: 2px; }
+    .bg-term-btns { display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; }
+    .bg-mini-btn {
+      font-family: inherit;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      background: #fff;
+      padding: 4px 9px;
+      font-size: 0.63rem;
+      font-weight: 900;
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .bg-mini-btn.solid { background: #D4FF33; }
+    .bg-mini-btn.copied { background: var(--ink); color: #fff; }
+    .bg-mini-btn:active { transform: translate(1px, 1px); }
+    .bg-field { display: flex; gap: 8px; padding: 8px 0; border-bottom: 1px solid #F4F4F5; }
+    .bg-field:last-of-type { border-bottom: none; }
+    .bg-field-key {
+      width: 62px;
+      flex-shrink: 0;
+      font-size: 0.7rem;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .bg-field-val {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #3F3F46;
+      line-height: 1.55;
+    }
+    .bg-field-val b { color: var(--ink); font-weight: 900; }
+    .bg-note {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #71717A;
+      line-height: 1.5;
+      margin-top: 8px;
+    }
   </style>
 </head>
 <body>
@@ -1489,6 +1637,134 @@
           </ul>
           <div class="remote-caution">
             <strong>⚠️ 12월 주의</strong> — 당일치기로 가면 택배가 다음 날 도착해 못 받을 수 있어요. 1박 이상일 때 추천합니다.
+          </div>
+        </div>
+
+        <div class="section-label" style="margin-top:18px;"><span>📱 타오바오 · 징동 주문</span><span style="font-size:0.7rem; background:#E4F6FF; padding:2px 7px; border-radius:999px;">5단계</span></div>
+
+        <div class="buy-guide" id="buy-guide">
+          <button class="buy-guide-head" type="button" onclick="toggleBuyGuide()" aria-expanded="false" aria-controls="buy-guide-body">
+            <span>
+              <span class="buy-guide-title">📱 타오바오·징동 주문 실전 가이드</span>
+              <span class="buy-guide-sub">검색어 복사 → 약국 → 문진 → 배송지 → 수령 확인</span>
+            </span>
+            <span class="buy-guide-caret" id="buy-guide-caret">펼치기 ▾</span>
+          </button>
+
+          <div class="buy-guide-body" id="buy-guide-body">
+            <div class="bg-lead">
+              앱 문진은 병원 접수보다 질문이 짧아요. 아래 다섯 단계만 순서대로 따라 하면 호텔까지 받을 수 있어요. 화면 이름은 징동·타오바오 앱 기준이에요.
+            </div>
+
+            <div class="bg-step bg-step-first">
+              <div class="bg-step-head"><span class="bg-num">1</span><span class="bg-step-name">검색어 (눌러서 복사·크게)</span></div>
+              <p>검색창에 아래 단어를 <b>그대로</b> 붙여 넣으세요. 브랜드명이 안 나오면 성분명으로 다시 검색하면 돼요.</p>
+
+              <div class="bg-term" data-copy="穆峰达">
+                <div class="bg-term-main">
+                  <div class="bg-term-zh">穆峰达</div>
+                  <div class="bg-term-ko">무펑다 · 중국 정식 상품명</div>
+                </div>
+                <div class="bg-term-btns">
+                  <button class="bg-mini-btn solid" type="button" onclick="copyData(this)">복사</button>
+                  <button class="bg-mini-btn" type="button" onclick="showTermBig('穆峰达', '무펑다 · 중국 정식 상품명\n검색창에 그대로 붙여넣기')">크게</button>
+                </div>
+              </div>
+
+              <div class="bg-term" data-copy="替尔泊肽">
+                <div class="bg-term-main">
+                  <div class="bg-term-zh">替尔泊肽</div>
+                  <div class="bg-term-ko">티얼보타이 · 성분명 (다른 제조사 제품도 같이 떠요)</div>
+                </div>
+                <div class="bg-term-btns">
+                  <button class="bg-mini-btn solid" type="button" onclick="copyData(this)">복사</button>
+                  <button class="bg-mini-btn" type="button" onclick="showTermBig('替尔泊肽', '티얼보타이 · 성분명\n무펑다가 안 나올 때 이걸로 검색')">크게</button>
+                </div>
+              </div>
+
+              <div class="bg-note">중국에 정식 출시된 용량은 2.5 · 5 · 7.5 · 10mg이에요. 12.5 · 15mg은 검색해도 안 나와요.</div>
+            </div>
+
+            <div class="bg-step">
+              <div class="bg-step-head"><span class="bg-num">2</span><span class="bg-step-name">약국 고르기</span></div>
+              <p>같은 약도 파는 곳에 따라 가격·배송이 달라요. 아래처럼 <b>직영·대형 약국</b>만 고르세요.</p>
+
+              <div class="bg-term">
+                <div class="bg-term-main">
+                  <div class="bg-term-zh sm">京东大药房</div>
+                  <div class="bg-term-ko">징동 대약방 · 징동 직영, 냉장(冷链) 배송 표기가 많은 편</div>
+                </div>
+              </div>
+              <div class="bg-term">
+                <div class="bg-term-main">
+                  <div class="bg-term-zh sm">阿里健康大药房</div>
+                  <div class="bg-term-ko">알리건강 대약방 · 알리페이와 같은 계정으로 결제</div>
+                </div>
+              </div>
+
+              <ul class="bg-list">
+                <li>상품명에 원하는 <b>용량(2.5 / 5 / 7.5 / 10mg)</b>이 맞는지 확인</li>
+                <li>상품·배송란에 <b>냉장 배송(冷链)</b> 표기가 있는지 — 없으면 아이스팩 없이 와요</li>
+                <li>다롄처럼 <b>'중산구 품절'</b>로 뜨는 싼 약국은 피하고, 최근 후기가 붙은 곳으로</li>
+              </ul>
+            </div>
+
+            <div class="bg-step">
+              <div class="bg-step-head"><span class="bg-num">3</span><span class="bg-step-name">여권 실명인증 &amp; 온라인 문진</span></div>
+              <p>처방약은 담아서 바로 결제가 안 돼요. <b>立即购买</b>를 누르면 <b>去问诊</b>(또는 开处方) 화면으로 넘어가고, 여기서 처방을 받아야 결제가 열려요.</p>
+              <ul class="bg-list">
+                <li>이름은 <b>여권 영문 이름</b> 그대로, 여권번호까지 입력해요. 알리페이 실명인증과 같은 이름이어야 해요.</li>
+                <li>문진 질문은 키·체중, 당뇨·갑상선·췌장 병력, 지금 먹는 약, 임신 여부 정도예요. 길게 쓰지 말고 짧게 답하면 돼요.</li>
+                <li>중국어가 어려우면 <b>파파고 앱 → 화면 번역(카메라)</b>으로 문진 화면을 통째로 비춰 보세요.</li>
+                <li>답을 마치면 <b>전자처방전</b>이 발급되고, 그때 결제 버튼이 살아나요.</li>
+              </ul>
+            </div>
+
+            <div class="bg-step">
+              <div class="bg-step-head"><span class="bg-num">4</span><span class="bg-step-name">배송지 입력 &amp; 결제</span></div>
+              <p>받는 곳은 묵는 호텔이에요. 이름·주소·연락처 중 하나만 틀려도 프런트에서 못 찾아요.</p>
+
+              <div class="bg-field">
+                <div class="bg-field-key">수령인</div>
+                <div class="bg-field-val"><b>여권 영문 이름 대문자</b> (예: CHO TAE WAN) — 프런트에서 여권과 대조해요</div>
+              </div>
+              <div class="bg-field">
+                <div class="bg-field-key">주소</div>
+                <div class="bg-field-val">묵는 호텔의 <b>중국어 주소</b> + <b>请放前台代收</b> (프런트 대리수령 부탁). 호텔 이름·객실까지 넣으면 더 빨라요</div>
+              </div>
+              <div class="bg-field">
+                <div class="bg-field-key">연락처</div>
+                <div class="bg-field-val">호텔 프런트 번호가 가장 안전해요. 중국 임시번호·가상번호는 인증 문자를 못 받거나 기사 전화를 놓칠 수 있어요</div>
+              </div>
+              <div class="bg-field">
+                <div class="bg-field-key">결제</div>
+                <div class="bg-field-val"><b>알리페이</b> (트래블로그·신용카드 연동). 징동은 위챗페이만 되는 약국도 있으니 결제 화면에서 수단을 확인하세요</div>
+              </div>
+
+              <div class="bg-term" data-copy="请放前台代收">
+                <div class="bg-term-main">
+                  <div class="bg-term-zh">请放前台代收</div>
+                  <div class="bg-term-ko">칭 팡 첸타이 다이서우 · 주소 뒤에 붙이는 한 줄</div>
+                </div>
+                <div class="bg-term-btns">
+                  <button class="bg-mini-btn solid" type="button" onclick="copyData(this)">복사</button>
+                  <button class="bg-mini-btn" type="button" onclick="showTermBig('请放前台代收', '칭 팡 첸타이 다이서우\n주소 뒤에 붙이거나 프런트에 보여주세요')">크게</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-step">
+              <div class="bg-step-head"><span class="bg-num">5</span><span class="bg-step-name">수령 후 확인</span></div>
+              <ul class="bg-list">
+                <li><b>출국 3~4일 전</b>에 주문하세요. 당일치기로 가면 도착이 안 맞아요 (상하이는 다음 날 도착 후기가 많아요).</li>
+                <li>체크인할 때 프런트에 약 택배 왔는지 물어보고, 받자마자 뜯어서 확인해요.</li>
+                <li><b>용량 표기(2.4ml:○mg) · 펜 개수 · 정품 QR</b>을 확인하고, 이상하면 그 자리에서 반품 신청하세요.</li>
+                <li>객실 <b>냉장고</b>에 넣어 두고, 비행기엔 <b>보냉백에 넣어 기내 휴대</b>하세요. 위탁 수하물은 얼 수 있어요.</li>
+                <li>한국은 택배 반입이 안 돼요. 반드시 손에 들고 와야 해요.</li>
+              </ul>
+            </div>
+
+            <div class="disclosure" style="padding:10px 2px 0;">가격·재고·처방 가능 여부는 약국과 현지 규정에 따라 달라져요. 결제 전에 앱에서 한 번 더 확인하세요. (2026-12 기준 화면 흐름)</div>
           </div>
         </div>
 
@@ -2066,6 +2342,63 @@
       } else {
         legacy();
       }
+    }
+
+    /* ===== 📱 타오바오·징동 주문 실전 가이드 ===== */
+    function toggleBuyGuide() {
+      const box = document.getElementById("buy-guide");
+      if (!box) return;
+      const open = box.classList.toggle("open");
+      const head = box.querySelector(".buy-guide-head");
+      const caret = document.getElementById("buy-guide-caret");
+      if (head) head.setAttribute("aria-expanded", open ? "true" : "false");
+      if (caret) caret.innerText = open ? "접기 ▴" : "펼치기 ▾";
+    }
+
+    function showTermBig(zh, ko) {
+      showBigModal(zh, ko, "검색창·점원에게 보여주세요 · 길게 눌러 복사");
+    }
+
+    function copyPlainText(text, btn) {
+      if (!text) return;
+      const done = () => {
+        if (!btn) return;
+        if (!btn.dataset.label) btn.dataset.label = btn.innerText;
+        btn.classList.add("copied");
+        btn.innerText = "복사됨 ✓";
+        setTimeout(() => {
+          btn.innerText = btn.dataset.label;
+          btn.classList.remove("copied");
+        }, 1800);
+      };
+      const fail = () => showBigModal(text, "길게 눌러 직접 복사해 주세요", "복사가 막혔어요");
+      const legacy = () => {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-1000px";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          const okCopy = document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (okCopy) done(); else fail();
+        } catch (e) { fail(); }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(legacy);
+      } else {
+        legacy();
+      }
+    }
+
+    function copyData(btn) {
+      const box = btn ? btn.closest("[data-copy]") : null;
+      const text = box ? box.getAttribute("data-copy") : "";
+      copyPlainText(text, btn);
     }
 
     function openCitySheet(cityKey, hospIdx = 0) {
