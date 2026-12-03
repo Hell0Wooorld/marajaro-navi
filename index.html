@@ -127,6 +127,151 @@
       font-weight: 700;
     }
 
+    /* 📲 앱으로 다운 (PWA 설치) — 타이틀 배너 바로 아래 */
+    .install-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: -2px 0 16px;
+    }
+    .install-row[hidden] { display: none; }
+    .install-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 18px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: #D4FF33;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      letter-spacing: -0.015em;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .install-cta:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+    .install-hint {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    /* 설치 안내 시트 */
+    .install-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background: rgba(24, 24, 27, 0.5);
+      backdrop-filter: blur(4px);
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .install-overlay.active { display: flex; }
+    .install-sheet {
+      width: 100%;
+      max-width: 620px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #FAF7F0;
+      border: 2px solid var(--ink);
+      border-bottom: none;
+      border-radius: 26px 26px 0 0;
+      padding: 18px 18px calc(22px + env(safe-area-inset-bottom));
+      box-shadow: 0 -5px 0 rgba(24, 24, 27, 0.12);
+      animation: slideUp 0.2s ease-out;
+    }
+    .install-sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .install-sheet-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .install-sheet-sub {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+    .install-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 12px 13px;
+      margin-bottom: 9px;
+    }
+    .install-step.now { background: #F2FFC2; }
+    .install-step-ico { font-size: 1.15rem; line-height: 1.25; }
+    .install-step-body { flex: 1; min-width: 0; }
+    .install-step-name {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 900;
+    }
+    .install-step-now {
+      font-size: 0.62rem;
+      font-weight: 800;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 999px;
+      padding: 2px 7px;
+    }
+    .install-step-how {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #3F3F46;
+      line-height: 1.55;
+      margin-top: 4px;
+    }
+    .kbd {
+      display: inline-block;
+      background: #fff;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      padding: 0 5px;
+      font-weight: 800;
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+    .install-note {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-top: 10px;
+    }
+    .install-done {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      background: var(--ink);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
     /* Hero Banner */
     .hero-card {
       background: var(--surface);
@@ -889,6 +1034,12 @@
       <div class="dose-pill-top" id="header-dose-pill">2.5mg · 약 6.5만</div>
     </div>
 
+    <!-- 📲 앱으로 다운 (PWA 홈 화면 설치) -->
+    <div class="install-row" id="install-row">
+      <button class="install-cta" id="install-cta" type="button" onclick="handleInstallClick()">📲 앱으로 다운</button>
+      <span class="install-hint" id="install-hint">홈 화면에 추가하면 앱처럼</span>
+    </div>
+
     <!-- TAB 1: HOME / FOLDERS -->
     <div id="view-nav">
       <div class="hero-card">
@@ -1264,6 +1415,35 @@
       <div style="font-size:0.95rem; font-weight:700; color:#3F3F46; white-space:pre-line;" id="modal-ko"></div>
     </div>
     <div style="text-align:center; font-size:0.82rem; font-weight:700;">화면을 누르면 닫힙니다</div>
+  </div>
+
+  <!-- 📲 설치 안내 시트 (설치 팝업을 쓸 수 없을 때) -->
+  <div class="install-overlay" id="install-overlay" onclick="closeInstallSheet()">
+    <div class="install-sheet" onclick="event.stopPropagation()">
+      <div class="install-sheet-head">
+        <div>
+          <div class="install-sheet-title">📲 홈 화면에 앱으로 설치</div>
+          <div class="install-sheet-sub" id="install-sheet-sub">지금 쓰는 기기 방법만 따라 하면 돼요.</div>
+        </div>
+        <button class="sheet-close" type="button" onclick="closeInstallSheet()">✕</button>
+      </div>
+      <div class="install-step" id="install-step-android">
+        <div class="install-step-ico">🤖</div>
+        <div class="install-step-body">
+          <div class="install-step-name">안드로이드 <span class="install-step-now" hidden>이 기기</span></div>
+          <div class="install-step-how">우측 상단 <span class="kbd">⋮</span> → <span class="kbd">홈 화면에 추가</span> (또는 <span class="kbd">앱 설치</span>)</div>
+        </div>
+      </div>
+      <div class="install-step" id="install-step-ios">
+        <div class="install-step-ico">🍎</div>
+        <div class="install-step-body">
+          <div class="install-step-name">아이폰 <span class="install-step-now" hidden>이 기기</span></div>
+          <div class="install-step-how">하단 공유 <span class="kbd">□↑</span> → <span class="kbd">홈 화면에 추가</span></div>
+        </div>
+      </div>
+      <div class="install-note">설치하면 주소창 없이 열리고, 한 번 연 화면은 비행기모드에서도 뜹니다.</div>
+      <button class="install-done" type="button" onclick="closeInstallSheet()">확인했어요</button>
+    </div>
   </div>
 
   <!-- Floating Pill Bottom Nav (Larger Font Size) -->
@@ -1811,6 +1991,92 @@
     const initChip = Array.from(document.querySelectorAll(".dose-chip")).find(c => c.innerText.startsWith(dose + "mg"));
     setDose(dose, initChip);
     loadChks();
+
+    /* ===== 📲 앱으로 다운 (PWA 설치) ===== */
+    let deferredPrompt = null;
+
+    function isStandaloneApp() {
+      try {
+        if (window.matchMedia("(display-mode: standalone)").matches) return true;
+        if (window.matchMedia("(display-mode: fullscreen)").matches) return true;
+        if (window.matchMedia("(display-mode: minimal-ui)").matches) return true;
+      } catch (e) {}
+      return window.navigator.standalone === true;
+    }
+
+    function hideInstallRow() {
+      const row = document.getElementById("install-row");
+      if (row) row.hidden = true;
+    }
+
+    function showInstallRow() {
+      const row = document.getElementById("install-row");
+      if (row) row.hidden = false;
+    }
+
+    function detectInstallPlatform() {
+      const ua = navigator.userAgent || "";
+      const iOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+      if (iOS) return "ios";
+      return /Android/i.test(ua) ? "android" : "other";
+    }
+
+    function openInstallSheet() {
+      const mine = detectInstallPlatform();
+      ["android", "ios"].forEach((key) => {
+        const step = document.getElementById("install-step-" + key);
+        if (!step) return;
+        step.classList.toggle("now", mine === key);
+        const badge = step.querySelector(".install-step-now");
+        if (badge) badge.hidden = mine !== key;
+      });
+      const sub = document.getElementById("install-sheet-sub");
+      if (sub) {
+        sub.innerText = mine === "other"
+          ? "휴대폰 브라우저로 열면 아래 두 줄 중 하나로 설치할 수 있어요."
+          : "지금 쓰는 기기 방법만 따라 하면 돼요.";
+      }
+      const overlay = document.getElementById("install-overlay");
+      if (overlay) overlay.classList.add("active");
+      const cta = document.getElementById("install-cta");
+      if (cta) cta.blur();
+    }
+
+    function closeInstallSheet() {
+      const overlay = document.getElementById("install-overlay");
+      if (overlay) overlay.classList.remove("active");
+    }
+
+    function handleInstallClick() {
+      if (deferredPrompt) {
+        const promptEvent = deferredPrompt;
+        deferredPrompt = null;
+        try { promptEvent.prompt(); } catch (e) {}
+        if (promptEvent.userChoice && promptEvent.userChoice.then) {
+          promptEvent.userChoice.then(() => {}).catch(() => {});
+        }
+        return;
+      }
+      openInstallSheet();
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (!isStandaloneApp()) showInstallRow();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      hideInstallRow();
+      closeInstallSheet();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeInstallSheet();
+    });
+
+    if (isStandaloneApp()) hideInstallRow();
   </script>
 
   <!-- 쿠팡 다이나믹 배너가 (광고 차단·미니앱 샌드박스 등으로) 그려지지 않으면 빈 박스가 남지 않게 숨김 -->

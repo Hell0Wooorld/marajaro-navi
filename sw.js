@@ -2,7 +2,7 @@
    - 평소에는 네트워크에서 먼저 받아오고(항상 최신), 실패하면 캐시로 대체합니다.
    - 한 번 열어 본 페이지·이미지·manifest 는 오프라인에서도 열립니다.
    바꾼 내용이 바로 보이도록 CACHE_NAME 의 버전 숫자를 올려 주세요. */
-const CACHE_NAME = "marajaro-navi-v4";
+const CACHE_NAME = "marajaro-navi-v5";
 const PRECACHE = [
   "./",
   "./index.html",
