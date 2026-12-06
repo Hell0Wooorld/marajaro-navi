@@ -627,6 +627,20 @@
       font-size: 0.82rem;
     }
     .sheet-steps { font-size: 0.84rem; color: #3F3F46; line-height: 1.6; margin-bottom: 16px; }
+    .tip-card {
+      background: #FFF8E6;
+      border: 1.5px solid #FFE18C;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: #3F3F46;
+      line-height: 1.6;
+    }
+    .tip-card strong { display: block; font-size: 0.82rem; color: var(--ink); margin-bottom: 5px; }
+    .tip-src { font-size: 0.68rem; font-weight: 600; color: var(--ink-muted); margin-left: 2px; }
+    .tip-line { margin-top: 3px; }
+    .tip-line b { color: var(--ink); }
     .sheet-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .btn-pill {
       padding: 13px;
@@ -2215,6 +2229,10 @@
             taxiZh: "师傅，请去青岛大学附属医院（市南院区）国际医疗部。\n地址：市南区江苏路16号。",
             taxiKo: "칭다오대학 부속병원 시남원구 국제의료부로 가주세요."
           }
+        ],
+        tips: [
+          "💳 <b>유니온페이 트래블카드</b>는 200위안 이상 결제할 때 수수료가 없어요. 무펑다(穆峰达)처럼 200위안을 넘는 결제는 이 카드가 유리해요.",
+          "🚇 <b>자오둥 공항 → 54광장역</b>은 8호선 직통이라 환승 없이 시내까지 한 번에 들어와요. 야시장·중산로 쪽 숙소면 특히 편해요."
         ]
       },
       yantai: {
@@ -2449,6 +2467,9 @@
       const h = city.hospitals[activeHosp];
       const dInfo = DOSE_INFO[dose];
       const mapUrl = `https://uri.amap.com/navigation?to=${h.lng},${h.lat},${encodeURIComponent(h.name)}&mode=walk&coordinate=gaode`;
+      const tipsHtml = (city.tips && city.tips.length)
+        ? `<div class="tip-card"><strong>💡 칭다오 실전 팁 <span class="tip-src">· 스레드 @jobless_daddy</span></strong>${city.tips.map(t => `<div class="tip-line">${t}</div>`).join("")}</div>`
+        : "";
 
       document.getElementById("sheet-content").innerHTML = `
         <div class="sheet-head">
@@ -2473,6 +2494,7 @@
           ${h.pharm}
         </div>
         <div class="sheet-steps">${h.steps}</div>
+        ${tipsHtml}
         <div class="sheet-btns">
           <button class="btn-pill" onclick="showBigModal('${h.taxiZh.replace(/\n/g, '\\n')}', '${h.taxiKo}', '택시 기사님께 보여주세요')">🚖 택시 카드</button>
           <a class="btn-pill primary" href="${mapUrl}" target="_blank">🗺️ 가오덕 길찾기</a>
