@@ -3007,6 +3007,52 @@
     }, 2800);
   </script>
 
+  <!-- ===== 쿠팡 파트너스 클릭 추적 (GA4 이벤트 coupang_banner_click) =====
+       · 상단 추천 배너·준비물 추천 링크처럼 페이지 안에 있는 쿠팡 링크는 누르는 즉시 GA4로 보냅니다.
+       · 하단 다이나믹 배너는 쿠팡이 만든 iframe(다른 출처) 안이라 클릭을 직접 읽을 수 없어,
+         iframe 안을 누르면 포커스가 그 iframe 으로 넘어가는 성질(window blur + activeElement)을 이용해 기록합니다.
+       · 인기 루트 자동 갱신 작업은 #hot-routes-list 안쪽만 고치므로 이 블록은 지워지지 않습니다. -->
+  <script>
+    (function () {
+      function send(params) {
+        if (typeof gtag !== "function") return;
+        gtag("event", "coupang_banner_click", params);
+      }
+
+      function positionOf(a) {
+        if (a.closest(".partner-banner")) return "상단 추천 배너";
+        if (a.closest(".prep-card")) return "준비물 추천 링크";
+        return "기타";
+      }
+
+      function onLinkClick(e) {
+        var t = e.target;
+        if (!t || !t.closest) return;
+        var a = t.closest("a[href]");
+        if (!a) return;
+        var href = a.href || "";
+        if (href.indexOf("coupang.com") === -1 && href.indexOf("coupa.ng") === -1) return;
+        var text = (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 100);
+        send({ link_url: href, link_text: text, link_position: positionOf(a) });
+      }
+
+      document.addEventListener("click", onLinkClick, true);
+      document.addEventListener("auxclick", onLinkClick, true);
+
+      // 하단 다이나믹 배너(교차 출처 iframe) 클릭 감지
+      window.addEventListener("blur", function () {
+        setTimeout(function () {
+          var el = document.activeElement;
+          if (!el || el.tagName !== "IFRAME") return;
+          if (!el.closest || !el.closest("#ad-banner-inner")) return;
+          var src = el.src || "";
+          if (src.indexOf("coupang") === -1) return;
+          send({ link_url: src, link_text: "쿠팡 다이나믹 배너", link_position: "하단 다이나믹 배너" });
+        }, 150);
+      });
+    })();
+  </script>
+
   <!-- PWA: 서비스 워커 등록 (홈 화면에 추가하면 앱처럼 열림) -->
   <script>
     if ("serviceWorker" in navigator) {
